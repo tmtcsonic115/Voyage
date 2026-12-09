@@ -435,6 +435,20 @@ button.woodBtn{font-family:"Noto Serif TC","PMingLiU",serif}
 .avStage{width:100%;aspect-ratio:3/4;max-height:62vh;background:radial-gradient(ellipse at 50% 85%,#fff3cf 0 30%,#f1d9a4 55%,#d7b878);border:4px solid #5e3c1a;border-radius:20px;box-shadow:0 0 0 5px #c99a4a,0 14px 30px rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:8px}
 #avPreview{height:96%;aspect-ratio:2/3}#avPreview svg{width:100%;height:100%}
 .avBtns{display:flex;gap:12px}
+.avGrp{font-weight:900;color:#6b4a24;margin:6px 2px 8px;font-size:17px}
+.avChars{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:12px}
+.avCh{border:3px solid #b08a55;background:#fffaf0;border-radius:14px;padding:6px 4px 8px;font-family:inherit;font-weight:800;color:#5a4128;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.avCh img{width:86px;height:136px;object-fit:contain}
+.avCh.on{background:#5e3c1a;color:#ffe9b8;border-color:#5e3c1a;box-shadow:0 0 0 3px #e0a526}
+.avName{font-weight:900;font-size:20px;color:#5e3c1a;text-align:center}
+.avCh em{font-style:normal;font-size:12px;color:#8a6438}.avCh.on em{color:#ffe9b8}
+.avCh.lock img{filter:grayscale(.75) brightness(.85)}
+.avCh.vip{background:linear-gradient(#fff7da,#ffe9a8);border-color:#d9a520}
+.avCh.vip.on{background:#5e3c1a;border-color:#5e3c1a}
+.avBuy .btn:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+.avLocked svg{filter:grayscale(.6)}
+.avBuy{background:#fff3cf;border:3px dashed #c99a4a;border-radius:12px;padding:10px 14px;margin:8px 0 12px;text-align:center;font-weight:700;line-height:1.7}
+.avBuy small{display:block;color:#8a6438;font-weight:600}
 .avRight{flex:1;min-width:0;background:linear-gradient(#fbf2d9,#eedaab);border:3px solid #5e3c1a;box-shadow:0 0 0 5px #c99a4a,0 14px 30px rgba(0,0,0,.45);border-radius:14px;padding:12px 16px;max-height:calc(100vh - 60px);overflow:auto}
 .avRow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #c4a066}
 .avRow:last-child{border-bottom:0}
@@ -828,7 +842,7 @@ tr.nobuy td{background:rgba(0,0,0,.03)}.nob{color:#8a7a60}
 <div id="avatarS" class="screen">
   <div class="avWrap">
     <div class="avLeft">
-      <h1 class="serif">🎨 設計你的角色</h1>
+      <h1 class="serif">🎨 選擇你的角色</h1>
       <div class="avStage"><div id="avPreview"></div></div>
       <div class="avBtns"><button class="btn alt" id="avRand">🎲 隨機</button><button class="btn" id="avDone">✅ 完成</button></div>
     </div>
@@ -938,7 +952,7 @@ tr.nobuy td{background:rgba(0,0,0,.03)}.nob{color:#8a7a60}
    設定區
    ========================================================= */
 const CONFIG = {
-  guest: false,                     // true＝不用登入的線上版（GitHub Pages）：進度只存在這台電腦的瀏覽器
+  guest: true,                      // true＝不用登入的線上版（GitHub Pages）：進度只存在這台電腦的瀏覽器
   gameId: 'voyage',                 // 這個遊戲在銀行紀錄裡的代號
   recKey: 'vg_voyage',              // 這個遊戲的紀錄存在帳號存檔的哪個欄位
   bankKey: 'utaipeiGameBank_v2',    // 本機測試模式的儲存位置
@@ -1030,16 +1044,17 @@ const Account = (() => {
         const d = j.data || {};
         if (f.kind === 'staff' && d.role !== 'teacher') { token = ''; throw new Error('這不是老師帳號'); }
         token = j.token;
-        user = {id, name: f.kind === 'staff' ? `${d.name || f.user} 老師` : `${d.cls} 班 ${d.seat} 號${d.name ? ' ' + d.name : ''}`, short: d.name || (f.kind === 'staff' ? f.user + ' 老師' : `${d.cls}-${d.seat}`), save: (d.save && typeof d.save === 'object' && !Array.isArray(d.save)) ? d.save : {}};
+        user = {id, teacher: f.kind === 'staff', name: f.kind === 'staff' ? `${d.name || f.user} 老師` : `${d.cls} 班 ${d.seat} 號${d.name ? ' ' + d.name : ''}`, short: d.name || (f.kind === 'staff' ? f.user + ' 老師' : `${d.cls}-${d.seat}`), save: (d.save && typeof d.save === 'object' && !Array.isArray(d.save)) ? d.save : {}};
         return user;
       }
       const L = lload(); let a = L.accounts[id], isNew = false;
       if (!a){ a = L.accounts[id] = {pw:h, save:{}}; isNew = true; lsave(L); }
       else if (a.pw !== h) throw new Error('密碼不正確');
-      user = {id, name: f.kind === 'staff' ? f.user + ' 老師' : `${f.cls} 班 ${+f.seat} 號`, short: f.kind === 'staff' ? f.user + ' 老師' : `${f.cls}-${+f.seat}`, save: a.save || {}, isNew};
+      user = {id, teacher: f.kind === 'staff', name: f.kind === 'staff' ? f.user + ' 老師' : `${f.cls} 班 ${+f.seat} 號`, short: f.kind === 'staff' ? f.user + ' 老師' : `${f.cls}-${+f.seat}`, save: a.save || {}, isNew};
       return user;
     },
     isAdmin(){ return !!(user && user.admin); },
+    isTeacher(){ return !!(user && user.teacher); },   // 老師帳號：全部功能直接解鎖（存檔照常保存）
     async listAccounts(){
       if (!(user && user.admin)) return [];
       if (mode !== 'nas'){ const L = lload(); return Object.entries(L.accounts).map(([id, a]) => { const m = /^(.*)-(\d+)$/.exec(id) || [];
@@ -2080,7 +2095,7 @@ async function doLogin(){
     $('#who').textContent = u.name + (u.isNew ? '（本機新帳號）' : '');
     $('#bankCoins').textContent = Account.coins();
     renderBoard(); sfx('correct'); refreshAvatars(); refreshTradeBtn();
-    if (!Account.save().vg_avatar){ toast('🎨 第一次來！先設計你的角色吧', 2600); openAvatar('login'); }
+    if (!Account.save().vg_avatar){ toast('🎨 第一次來！先選一個你的角色吧', 2600); openAvatar('login'); }
   } catch(err){ $('#loginMsg').textContent = err.message || '登入失敗，請稍後再試'; sfx('wrong'); }
   $('#loginBtn').disabled = false;
 }
@@ -2093,7 +2108,7 @@ function guestStart(){   // 免登入版：直接進入選單
   const lab = document.querySelector('.lgChest small'); if (lab) lab.textContent = '我的金幣';
   $('#raceBtn small').textContent = '3 分鐘搶答挑戰';
   renderBoard(); refreshAvatars(); refreshTradeBtn();
-  if (!Account.save().vg_avatar){ toast('🎨 第一次來！先設計你的角色吧', 2600); openAvatar('login'); }
+  if (!Account.save().vg_avatar){ toast('🎨 第一次來！先選一個你的角色吧', 2600); openAvatar('login'); }
 }
 /* ---------- 管理員：學生成績總覽 ---------- */
 async function admResetHome(id){
@@ -2540,6 +2555,12 @@ function avDefault(g){
 function avFix(a){ const d = avDefault(a && a.g); const o = Object.assign({}, d, a || {});
   if (a && !a.v2 && a.bottom === 'skirt' && (o.outfit === 'school' || o.outfit === 'sailor')) o.outfit += 'g';   // 舊存檔：裙子併進服裝
   o.v2 = 1;
+  let ch = AV_CHARS.find(c => c.id === o.char);
+  if (!ch){   // 舊存檔（自己搭配的造型）→ 找最像的角色
+    const sc = c => (c.g === o.g) * 8 + (c.outfit === o.outfit) * 4 + (c.hair === o.hair) * 3 + (c.hc === o.hc) + (c.skin === o.skin) + (c.body === o.body);
+    ch = AV_CHARS.filter(c => !c.price).sort((x, y) => sc(y) - sc(x))[0];
+  }
+  Object.assign(o, ch, {char: ch.id}); delete o.id; delete o.name; delete o.img; delete o.price;
   Object.entries(AV.opts).forEach(([k, list]) => { if (!list.some(x => x[0] === o[k])) o[k] = d[k]; });
   ['skin','hc','oc'].forEach(k => { const n = {skin:AV.skins, hc:AV.hairCols, oc:AV.outCols}[k].length; o[k] = Math.min(n-1, Math.max(0, o[k]|0)); });
   return o; }
@@ -2550,28 +2571,47 @@ const AVIX = {hair:{short:0,spiky:1,bob:2,pony:3,twin:4,bun:5,long:6}, eyes:{rou
   body:{slim:0,normal:1,chubby:2}, outfit:{school:0,merchant:1,robe:2,sailor:3,dutch:4,farmer:5}, bottom:{pants:0,shorts:1,skirt:2}, hat:{tricorn:0,straw:1,cap:2,dutch:3}};
 const AV_TINT = [null,[.18,.33,.62],[.75,.25,.18],[.25,.55,.24],[.45,.25,.6],[.85,.62,.16]];   // 服裝染色（第 1 個是原色）
 let AVIMG = null;
-/* 角色 v2：整套衣服畫在身上（assets/avatar2/b_服裝_體型_膚色.png），頭髮、五官、帽子用綠色假人頭對齊後疊上去 */
-const AV2B = [[[[96.6,19.2,157,422,146.4,176.4,19.2],[84,19.2,160,422,144.6,164.1,19.2],[72,19.2,160,422,145.8,151.5,19.2],[60.6,19.2,158,422,145.2,138.6,19.2],[47.4,19.2,160,422,147,126.3,19.2]],[[87.6,13.8,176,422,148.2,176.1,13.8],[74.4,14.4,179,421,147.6,163.8,14.4],[61.2,13.8,182,422,148.8,151.8,13.8],[49.8,14.4,181,421,148.8,139.2,14.4],[36,13.8,184,423,151.2,127.2,13.8]],[[68.4,12,211,426,158.4,174.6,12],[58.2,12,210,425,159,163.5,12],[46.2,12.6,212,425,159,151.5,12.6],[33.6,12,211,425,159,138.9,12],[21,13.2,214,425,160.2,126.3,13.2]]],[[[94.8,19.2,162,422,145.2,176.4,19.2],[82.2,19.2,163,421,144.6,164.7,19.2],[69.6,19.2,163,422,144.6,151.5,19.2],[60,19.2,163,422,145.8,138.9,19.2],[43.2,19.2,165,422,146.4,126,19.2]],[[86.4,15,179,423,149.4,176.7,15],[74.4,15.6,181,421,149.4,164.7,15.6],[62.4,15,180,423,149.4,152.7,15],[49.8,15.6,179,421,150,139.8,15.6],[36,14.4,185,424,152.4,127.2,14.4]],[[68.4,13.8,208,425,156,174.6,13.8],[59.4,13.2,209,425,157.2,163.8,13.2],[47.4,13.8,209,425,159,151.5,13.8],[34.2,13.2,209,425,159.6,138.6,13.2],[21.6,13.8,213,425,159.6,126,13.8]]],[[[95.4,19.8,163,421,146.4,175.8,19.8],[81.6,19.2,167,423,145.8,164.1,19.2],[69.6,19.8,166,421,145.8,151.5,19.8],[58.2,19.8,166,422,145.8,138.9,19.8],[45.6,19.8,166,421,146.4,127.2,19.8]],[[87,16.2,179,419,148.8,175.8,16.2],[72.6,16.2,184,420,148.2,164.1,16.2],[60,16.2,186,419,148.8,151.8,16.2],[48,16.2,185,420,149.4,138.9,16.2],[36,16.2,186,419,150.6,127.5,16.2]],[[67.2,13.8,212,423,156.6,174.9,13.8],[57.6,12.6,212,425,158.4,163.8,12.6],[45.6,13.8,212,423,158.4,151.8,13.8],[33.6,12.6,212,425,159,139.5,12.6],[22.8,14.4,213,422,158.4,127.8,14.4]]],[[[96.6,19.2,160,422,145.2,176.4,19.2],[84,19.2,162,422,144,164.4,19.2],[70.2,19.2,163,422,145.2,151.2,19.2],[60,19.2,162,422,145.8,138.9,19.2],[46.8,19.2,162,422,147,126.3,19.2]],[[85.8,14.4,184,421,150,177,14.4],[72,15,186,419,147.6,164.4,15],[56.4,14.4,193,421,150.6,152.1,14.4],[46.8,15,190,419,150.6,139.5,15],[34.8,14.4,190,421,152.4,127.2,14.4]],[[63.6,12,223,427,157.8,174.9,12],[54,12,221,427,157.8,164.1,12],[40.8,12,224,427,158.4,152.4,12],[30,11.4,224,428,159.6,139.2,11.4],[16.2,12,226,428,159,126.9,12]]],[[[94.2,19.2,164,422,146.4,175.8,19.2],[81,19.2,166,423,144,163.8,19.2],[69.6,19.2,164,424,145.2,150.6,19.2],[57.6,18.6,165,423,145.2,138.6,18.6],[43.8,18.6,167,424,144.6,125.7,18.6]],[[87,13.8,178,422,148.8,176.4,13.8],[72.6,15,184,421,148.2,164.1,15],[59.4,14.4,186,422,148.8,151.8,14.4],[47.4,14.4,185,421,148.8,138.6,14.4],[34.8,14.4,187,422,151.8,126.9,14.4]],[[66.6,12,212,427,158.4,174.6,12],[57,12,213,427,158.4,163.2,12],[43.8,12.6,215,427,159,151.5,12.6],[31.8,11.4,214,427,158.4,139.2,11.4],[20.4,12.6,215,427,158.4,126,12.6]]],[[[93,19.8,167,424,145.2,176.4,19.8],[81,19.2,168,425,144.6,164.1,19.2],[69,20.4,168,423,145.2,151.2,20.4],[56.4,19.8,168,425,145.8,138.9,19.8],[44.4,19.8,169,424,147,126.9,19.8]],[[85.2,16.8,181,422,147.6,175.8,16.8],[72.6,16.8,184,422,147.6,163.8,16.8],[58.8,16.8,187,422,147.6,151.8,16.8],[47.4,16.8,186,423,149.4,138.9,16.8],[35.4,16.8,187,422,150,127.2,16.8]],[[66,14.4,216,424,154.8,175.2,14.4],[56.4,13.8,215,426,156,163.8,13.8],[45,14.4,215,425,155.4,151.5,14.4],[31.8,13.8,216,427,156,139.2,13.8],[21.6,15,214,424,156.6,126.9,15]]],[[[95.4,19.8,162,422,144.6,176.1,19.8],[81.6,19.2,166,424,144.6,164.1,19.2],[70.2,20.4,164,422,144.6,151.5,20.4],[58.2,19.8,164,424,145.2,139.2,19.8],[45,19.8,167,422,146.4,127.2,19.8]],[[85.8,16.2,182,421,148.8,175.8,16.2],[73.8,16.8,184,420,148.8,164.4,16.8],[60,16.8,185,419,149.4,152.1,16.8],[47.4,16.8,185,420,150.6,138.9,16.8],[35.4,16.2,187,420,150.6,127.5,16.2]],[[63.6,13.8,220,424,155.4,174.3,13.8],[54,13.2,219,425,156,163.8,13.2],[42.6,13.8,219,424,157.2,151.8,13.8],[30.6,13.2,218,425,157.8,138.9,13.2],[19.2,14.4,220,423,157.8,127.5,14.4]]],[[[96,19.2,160,422,146.4,175.8,19.2],[83.4,19.2,161,421,145.2,163.8,19.2],[69.6,19.2,164,422,145.8,150.9,19.2],[57.6,19.2,163,422,145.8,138.3,19.2],[45,19.2,163,422,146.4,125.4,19.2]],[[87,15,178,422,148.2,176.1,15],[73.2,15.6,180,421,147.6,163.8,15.6],[60.6,15,182,422,148.2,151.5,15],[47.4,15.6,183,420,148.8,138.6,15.6],[35.4,15,183,422,150.6,126.3,15]],[[68.4,12.6,209,425,157.8,174.3,12.6],[58.8,12.6,209,425,157.8,163.5,12.6],[45.6,12.6,211,426,158.4,151.2,12.6],[34.2,12,209,426,159,138.3,12],[21.6,13.2,211,425,159.6,126,13.2]]]];   // [服裝][體型][膚色] = [x, y, w, h, 頭寬, 頭中心x, 頭頂y]
-const AV2O = {school:1, schoolg:2, merchant:3, robe:4, sailor:5, sailorg:6, dutch:7, farmer:8};
-{ const im = new Image(); im.onload = () => { AVIMG = true; if (typeof refreshAvatars === 'function') try { refreshAvatars(); } catch(e){} }; im.onerror = () => AVIMG = false; im.src = 'assets/avatar2/b_1_1_1.png'; }
-function avatarSVG(a, head){
-  if (!AVIMG) return avatarSVGDraw(a);
-  a = avFix(a);
-  const o = AV2O[a.outfit] || 1, bd = AVIX.body[a.body], m = AV2B[o - 1][bd][a.skin];
-  const [bx, by, bw, bh, hw, hcx, top] = m, dx = 150 - hcx, s = hw / 200, chin = top + .84 * hw;
-  const px = (150 - 200 * s).toFixed(1), py = (chin - 320 * s).toFixed(1), pw = (400 * s).toFixed(1), ph = (600 * s).toFixed(1);
-  const P = (f, extra = '') => `<image href="assets/avatar2/${f}.png" x="${px}" y="${py}" width="${pw}" height="${ph}" ${extra}/>`;
-  const hi = AVIX.hair[a.hair], hc = a.hc + 1, hat = a.hat !== 'none' ? AVIX.hat[a.hat] : -1, uid = 'av' + Math.random().toString(36).slice(2, 8);
-  const blush = a.blush ? [-1, 1].map(k => `<ellipse cx="${(150 + k * .27 * hw).toFixed(1)}" cy="${(chin - .27 * hw).toFixed(1)}" rx="${(.09 * hw).toFixed(1)}" ry="${(.05 * hw).toFixed(1)}" fill="#ff7878" opacity=".38"/>`).join('') : '';
-  const mask = hat >= 0 ? `<defs><mask id="${uid}m" maskUnits="userSpaceOnUse" x="-100" y="-200" width="600" height="800"><rect x="-100" y="-200" width="600" height="800" fill="#fff"/>${P('hatc_' + hat)}</mask></defs>` : '';
-  const vb = head ? `${(150 - .95 * hw).toFixed(0)} ${(chin - 1.75 * hw).toFixed(0)} ${(1.9 * hw).toFixed(0)} ${(2.05 * hw).toFixed(0)}` : '-20 -92 340 540';
-  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${mask}
-    <ellipse cx="150" cy="${(by + bh - 6).toFixed(0)}" rx="${(bw * .38).toFixed(0)}" ry="9" fill="rgba(0,0,0,.16)"/>
-    ${hi === 6 ? P(`hairb_${hc}_6`) : ''}
-    <image href="assets/avatar2/b_${o}_${bd}_${a.skin}.png" x="${(bx + dx).toFixed(1)}" y="${by}" width="${bw}" height="${bh}"/>
-    ${P('eyes_' + AVIX.eyes[a.eyes])}${P('mouth_' + AVIX.mouth[a.mouth])}${blush}
-    ${P(`hair_${hc}_${hi}`, hat >= 0 ? `mask="url(#${uid}m)"` : '')}
-    ${hat >= 0 ? P('hat_' + hat) : ''}</svg>`;
+/* 角色：選一個做好的角色（assets/chars/，504×800 去背 PNG，腳底對齊）。
+   ★ 新增角色：圖放進 assets/chars/，再在下面加一行（id 不能重複，g 是 boy 或 girl）。
+     加上 "price":金幣數 就變成「限定角色」，要用共用銀行的金幣解鎖（老師、管理員直接可用）。
+     後面 outfit/hair… 欄位只在圖片讀不到時給備用畫法用，照抄一行即可。 */
+const AV_CHARS = [
+  {"id":"zhe","name":"學生阿哲","g":"boy","img":"c01","outfit":"school","hair":"short","hc":0,"skin":1,"body":"normal","eyes":"round","mouth":"grin"},
+  {"id":"fu","name":"小商人阿福","g":"boy","img":"c02","outfit":"merchant","hair":"spiky","hc":0,"skin":1,"body":"normal","eyes":"round","mouth":"smile"},
+  {"id":"yan","name":"書生文彥","g":"boy","img":"c03","outfit":"robe","hair":"short","hc":0,"skin":1,"body":"normal","eyes":"smile","mouth":"smile","hat":"cap"},
+  {"id":"hai","name":"小水手海生","g":"boy","img":"c04","outfit":"sailor","hair":"spiky","hc":1,"skin":2,"body":"normal","eyes":"round","mouth":"grin"},
+  {"id":"jan","name":"荷蘭見習生楊恩","g":"boy","img":"c05","outfit":"dutch","hair":"short","hc":3,"skin":0,"body":"normal","eyes":"round","mouth":"smile","hat":"dutch"},
+  {"id":"ama","name":"西拉雅少年阿瑪","g":"boy","img":"c06","outfit":"farmer","hair":"short","hc":0,"skin":3,"body":"normal","eyes":"round","mouth":"grin"},
+  {"id":"diego","name":"西班牙小領航員迪亞哥","g":"boy","img":"c07","outfit":"sailor","hair":"spiky","hc":1,"skin":1,"body":"normal","eyes":"sure","mouth":"smile"},
+  {"id":"yong","name":"明鄭屯田少年阿勇","g":"boy","img":"c08","outfit":"farmer","hair":"short","hc":0,"skin":2,"body":"normal","eyes":"round","mouth":"smile"},
+  {"id":"yun","name":"學生小芸","g":"girl","img":"c09","outfit":"schoolg","hair":"pony","hc":0,"skin":1,"body":"normal","eyes":"sparkle","mouth":"grin"},
+  {"id":"lian","name":"小商人阿蓮","g":"girl","img":"c10","outfit":"merchant","hair":"bun","hc":0,"skin":1,"body":"normal","eyes":"sparkle","mouth":"grin"},
+  {"id":"ru","name":"書香小姐婉如","g":"girl","img":"c11","outfit":"robe","hair":"long","hc":0,"skin":1,"body":"slim","eyes":"round","mouth":"smile"},
+  {"id":"yin","name":"水手少女海音","g":"girl","img":"c12","outfit":"sailorg","hair":"pony","hc":2,"skin":1,"body":"normal","eyes":"round","mouth":"grin"},
+  {"id":"anna","name":"荷蘭少女安娜","g":"girl","img":"c13","outfit":"dutch","hair":"long","hc":3,"skin":0,"body":"normal","eyes":"round","mouth":"smile"},
+  {"id":"nawa","name":"西拉雅少女娜娃","g":"girl","img":"c14","outfit":"farmer","hair":"long","hc":0,"skin":3,"body":"normal","eyes":"sparkle","mouth":"grin"},
+  {"id":"xiu","name":"農家女孩阿秀","g":"girl","img":"c15","outfit":"farmer","hair":"bun","hc":0,"skin":1,"body":"normal","eyes":"sparkle","mouth":"grin"},
+  {"id":"isabel","name":"西班牙少女伊莎貝爾","g":"girl","img":"c16","outfit":"dutch","hair":"long","hc":2,"skin":1,"body":"normal","eyes":"round","mouth":"smile"},
+  {"id":"koxinga","name":"國姓小將軍","g":"boy","img":"p01","price":800,"outfit":"robe","hair":"short","hc":0,"skin":1,"body":"normal","eyes":"sure","mouth":"grin","hat":"cap"},
+  {"id":"sealord","name":"海上霸王小船長","g":"boy","img":"p02","price":500,"outfit":"dutch","hair":"spiky","hc":0,"skin":1,"body":"normal","eyes":"round","mouth":"grin","hat":"tricorn"},
+  {"id":"knight","name":"西班牙小騎士","g":"boy","img":"p03","price":500,"outfit":"dutch","hair":"short","hc":2,"skin":1,"body":"normal","eyes":"round","mouth":"grin"},
+  {"id":"leopard","name":"雲豹勇士","g":"boy","img":"p04","price":800,"outfit":"farmer","hair":"spiky","hc":0,"skin":3,"body":"normal","eyes":"sure","mouth":"grin"},
+  {"id":"captain","name":"七海女船長","g":"girl","img":"p05","price":800,"outfit":"dutch","hair":"pony","hc":2,"skin":1,"body":"normal","eyes":"round","mouth":"smile","hat":"tricorn"},
+  {"id":"xia","name":"東寧女俠","g":"girl","img":"p06","price":500,"outfit":"robe","hair":"pony","hc":1,"skin":1,"body":"normal","eyes":"sparkle","mouth":"grin"},
+  {"id":"lady","name":"荷蘭商館千金","g":"girl","img":"p07","price":300,"outfit":"dutch","hair":"long","hc":3,"skin":0,"body":"normal","eyes":"round","mouth":"smile"},
+  {"id":"spice","name":"南洋香料公主","g":"girl","img":"p08","price":300,"outfit":"robe","hair":"long","hc":0,"skin":3,"body":"normal","eyes":"round","mouth":"smile"}
+];
+{ const im = new Image(); im.onload = () => { AVIMG = true; if (typeof refreshAvatars === 'function') try { refreshAvatars(); } catch(e){} }; im.onerror = () => AVIMG = false; im.src = 'assets/chars/' + AV_CHARS[0].img + '.png'; }
+function avChar(a){ return AV_CHARS.find(c => c.id === (a && a.char)) || null; }
+function avOwned(c){   // 這個角色可以用嗎？
+  if (!c || !c.price) return true;
+  if (Account.isAdmin() || Account.isTeacher()) return true;
+  const s = Account.save() || {}; return Array.isArray(s.vg_chars) && s.vg_chars.includes(c.id);
+}
+function avatarSVG(a){
+  a = avFix(a); const c = avChar(a);
+  if (!AVIMG || !c) return avatarSVGDraw(a);
+  return `<svg viewBox="0 0 504 800" xmlns="http://www.w3.org/2000/svg"><image href="assets/chars/${c.img}.png" width="504" height="800"/></svg>`;
 }
 function avatarSVGDraw(a){
   a = avFix(a); if (/g$/.test(a.outfit) && a.outfit !== 'g'){ a = Object.assign({}, a, {outfit:a.outfit.slice(0, -1), bottom:'skirt'}); }
@@ -3216,7 +3256,7 @@ const REVIEW = [
   ['🌏 大航海時代的世界', '帆船靠<b>風力</b>和<b>季風</b>航行，用<b>羅盤</b>判斷方向。<b>西班牙大帆船</b>從美洲運<b>白銀</b>到馬尼拉；<b>荷蘭東印度公司</b>總部在<b>巴達維亞</b>；1639 年日本<b>鎖國</b>，只准荷蘭和中國船到長崎；鄭經時期<b>英國東印度公司</b>在台灣設商館。']
 ];
 function vgStage(s = Account.save() || {}){
-  if (Account.isAdmin()) return s.vg_trade && s.vg_trade.v === 2 ? 5 : s.vg_exam && s.vg_exam.pass ? 4 : 4;   // 管理員試玩：可以直接創立據點
+  if (Account.isAdmin() || Account.isTeacher()) return s.vg_trade && s.vg_trade.v === 2 ? 5 : 4;   // 管理員、老師：不用先玩劇情和檢定，直接創立據點
   if (!(s.vg_voyage && s.vg_voyage.plays > 0)) return 2;
   if (!(s.vg_exam && s.vg_exam.pass)) return 3;
   if (!(s.vg_trade && s.vg_trade.v === 2)) return 4;
@@ -3388,37 +3428,40 @@ const AV_SECTIONS = [
   ['body','體型'], ['outfit','服裝'], ['hat','帽子']
 ];
 function renderAvatarUI(){
+  const cur = avChar(avFix(AVA)), coins = Account.coins();
   $('#avPreview').innerHTML = avatarSVG(AVA);
-  $('#avOpts').innerHTML = AV_SECTIONS.map(([k, label]) => {
-    let items;
-    if (k === 'skin' || k === 'hc' || k === 'oc'){
-      const cols = {skin:AV.skins, hc:AV.hairCols, oc:AV.outCols}[k];
-      items = cols.map((c,i) => `<button class="avSw ${AVA[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${c}" aria-label="${label} ${i+1}"></button>`).join('');
-    } else {
-      items = AV.opts[k].map(([v, n]) => {
-        const thumb = (k === 'hair' || k === 'outfit' || k === 'hat') ? `<span class="avTh">${avatarSVG(Object.assign({}, AVA, {[k]:v}), k !== 'outfit')}</span>` : '';
-        return `<button class="avOpt ${String(AVA[k]) === String(v) ? 'on' : ''} ${thumb ? 'th' : ''}" data-k="${k}" data-v="${v}">${thumb}<span>${n}</span></button>`; }).join('');
-    }
-    return `<div class="avRow"><div class="avLab">${label}</div><div class="avItems">${items}</div></div>`;
-  }).join('');
-  document.querySelectorAll('#avOpts [data-k]').forEach(b => b.onclick = () => {
-    const k = b.dataset.k; let v = b.dataset.v;
-    if (['skin','hc','oc','blush'].includes(k)) v = +v;
-    if (k === 'g' && v !== AVA.g){ const d = avDefault(v); AVA.g = v; AVA.hair = d.hair; AVA.bottom = d.bottom; AVA.eyes = d.eyes;
-      if (/^(school|sailor)g?$/.test(AVA.outfit)) AVA.outfit = AVA.outfit.replace(/g$/, '') + (v === 'girl' ? 'g' : ''); }
-    else AVA[k] = v;
-    renderAvatarUI();
-  });
+  $('#avPreview').classList.toggle('avLocked', !avOwned(cur));
+  const card = c => { const own = avOwned(c);
+    return `<button class="avCh ${cur && cur.id === c.id ? 'on' : ''} ${c.price ? 'vip' : ''} ${own ? '' : 'lock'}" data-c="${c.id}"><img src="assets/chars/${c.img}.png" alt="" onerror="this.style.visibility='hidden'"><span>${esc(c.name)}</span>${c.price ? `<em>${own ? '✅ 已擁有' : '🔒 ' + c.price + ' 金幣'}</em>` : ''}</button>`; };
+  const free = AV_CHARS.filter(c => !c.price), vip = AV_CHARS.filter(c => c.price);
+  const buy = cur && !avOwned(cur) ? `<div class="avBuy">✨ 限定角色・解鎖要 <b>${cur.price}</b> 枚金幣（你有 ${coins} 枚）<br>
+      <button class="btn" id="avBuyBtn" ${coins < cur.price ? 'disabled' : ''}>🪙 用 ${cur.price} 枚金幣解鎖</button>${coins < cur.price ? '<small>金幣不夠：玩劇情冒險、航海爭霸賽或中英快打可以賺金幣喔！</small>' : ''}</div>` : '';
+  $('#avOpts').innerHTML = `<div class="avName">${cur ? esc(cur.name) : ''}</div>${buy}` +
+    (vip.length ? `<div class="avGrp">✨ 限定角色（用金幣解鎖）</div><div class="avChars">${vip.map(card).join('')}</div>` : '') +
+    [['boy','👦 男生角色'],['girl','👧 女生角色']].map(([g, t]) => `<div class="avGrp">${t}</div><div class="avChars">${free.filter(c => c.g === g).map(card).join('')}</div>`).join('');
+  document.querySelectorAll('#avOpts [data-c]').forEach(b => b.onclick = () => { AVA = avFix({char: b.dataset.c}); sfx && sfx('click'); renderAvatarUI(); });
+  const bb = $('#avBuyBtn'); if (bb) bb.onclick = () => avBuy(cur);
 }
-function avRandom(){
-  const pick = l => l[Math.random() * l.length | 0];
-  AVA = avFix({g:pick(['boy','girl']), skin:Math.random()*5|0, hc:Math.random()*5|0, oc:Math.random()*6|0,
-    hair:pick(AV.opts.hair)[0], eyes:pick(AV.opts.eyes)[0], mouth:pick(AV.opts.mouth)[0], blush:pick([0,1,1]),
-    body:pick(AV.opts.body)[0], outfit:pick(AV.opts.outfit)[0], hat:pick(['none','none','straw','tricorn','cap','dutch'])});
-  renderAvatarUI();
+async function avBuy(c){
+  if (!c || avOwned(c)) return;
+  $('#avBuyBtn').disabled = true;
+  try {
+    await Account.updateSave(s => {   // 先讀最新存檔再扣，避免和中英快打同時存檔時算錯
+      const have = Math.max(0, Math.floor(+s.tf_coins || 0));
+      if (have < c.price) throw new Error(`金幣不夠（還差 ${c.price - have} 枚）`);
+      s.tf_coins = have - c.price;
+      s.vg_chars = (Array.isArray(s.vg_chars) ? s.vg_chars : []).concat([c.id]);
+      s.bank_log = (Array.isArray(s.bank_log) ? s.bank_log : []).concat([{t:Date.now(), game:'voyage', amt:-c.price, memo:`解鎖角色：${c.name}`}]).slice(-100);
+    });
+    sfx('treasure'); toast(`🎉 解鎖了「${esc(c.name)}」！按「完成」就能換上。`);
+  } catch(e){ toast('⚠️ ' + esc(e.message)); }
+  renderAvatarUI(); if (typeof refreshFund === 'function') refreshFund();
 }
+function avRandom(){ const ok = AV_CHARS.filter(avOwned); const c = ok[Math.random() * ok.length | 0]; AVA = avFix({char: c.id}); renderAvatarUI(); }
 async function avSave(){
-  const a = avFix(AVA); $('#avDone').disabled = true;
+  const a = avFix(AVA);
+  if (!avOwned(avChar(a))){ toast('🔒 這是限定角色，要先用金幣解鎖喔！'); return; }
+  $('#avDone').disabled = true;
   try { if (Account.isAdmin()) { Account.save().vg_avatar = a; } else await Account.updateSave(s => { s.vg_avatar = a; }); }
   catch(e){ toast('⚠️ 角色沒有存到：' + esc(e.message)); }
   $('#avDone').disabled = false; refreshAvatars(); sfx('correct');
@@ -3434,7 +3477,7 @@ const tshipPic = (i, cls='') => pic(`assets/ship/ship_${i}.png`, TSHIPS[i].e, cl
 const tshopPic = (lv, cls='') => pic(`assets/shop/shop_${lv}.png`, ['','🧺','🏠','🏪','🏬','🏯'][lv], cls);
 const silver = n => `<span class="silv">${pic('assets/ui/silver.png','🪙','sIco')}${(Math.round(n * 10) / 10).toLocaleString()}</span>`;
 async function tradeOpen(){
-  if (!Account.isNas() || Account.isAdmin()) return {open:true};
+  if (!Account.isNas() || Account.isAdmin() || Account.isTeacher()) return {open:true};   // 老師不受開放時間限制
   try { const c = await Account.getCfg(); const until = +(c && c.tradeUntil) || 0; return {open: until > Date.now(), until}; }
   catch(e){ return /bad doc/.test(e.message) ? {open:true, nocfg:true} : {open:false}; }   // 舊版 api.php 不支援開放設定：直接開放
 }
