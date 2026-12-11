@@ -330,6 +330,27 @@ button:disabled{cursor:default}
 #login .board{font-size:14px;margin-top:10px;color:#5a4128}
 #login .credit{position:fixed}
 @media (max-width:820px){.lgWrap{flex-direction:column;gap:30px;padding-top:24px}.lgKid{display:none}.lgHero .goldTitle{font-size:44px}}
+/* ===== v4.1 開始畫面比例：人物放大、標題縮小、選單卡片放得下 ===== */
+.lgHero .titleLogo{width:min(36vw,500px)}
+.lgKid .pic{height:min(48vh,440px)}
+html.uilg .lgCard{width:min(470px,100%)}
+.menuRow .btn{white-space:nowrap}
+@media (min-width:821px) and (max-height:900px){.lgWrap{padding:30px 0 20px}html.uiq .modeBtn{min-height:104px}html.uiq .modeBtn.trade{min-height:92px}.lgRules li{padding:2px 4px;font-size:13px;line-height:1.35}.lgRules li b{font-size:15px}.lgRules .pic{height:30px;width:30px}.lgRules{margin-bottom:6px}.lgChest{padding:4px 12px;margin-bottom:6px}.lgCoin{height:42px;width:42px}.lgWho{margin-bottom:4px}.lgAva{width:52px;height:52px}html.uilg .lgCard{border-width:56px 32px 30px}}
+/* 製作／贊助：寬螢幕放在左邊標題區正下方；窄螢幕放在卡片下面，不壓到按鈕 */
+@media (min-width:1101px){#login .credit{left:calc((100vw - min(1120px,94vw)) / 2);right:calc((100vw - min(1120px,94vw)) / 2 + 470px + clamp(20px,5vw,70px));bottom:clamp(14px,3vh,34px);font-size:clamp(18px,1.6vw,24px)}}
+@media (max-width:1100px){#login.on{flex-direction:column;align-items:stretch}#login .lgWrap{flex:none;min-height:0;padding-bottom:18px}#login .credit{position:static;flex:none;margin:6px 0 34px;font-size:20px}}
+/* 對話框：「繼續」按鈕不要蓋住文字 */
+#dlg{width:min(1320px,96%);min-height:132px}
+#dlgText{font-size:clamp(24px,2.35vw,34px);line-height:1.5}
+#dlgName{font-size:clamp(18px,1.7vw,24px)}
+#nextBtn{font-size:clamp(19px,1.7vw,25px)}
+
+/* 文字和「繼續」按鈕分成左右兩欄，不管螢幕多寬、字多大都不會重疊；手機寬度時按鈕移到文字下方 */
+#dlg{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:end}
+#dlg #dlgText{grid-column:1;grid-row:1;align-self:start;padding-right:0}
+#dlg #choices{grid-column:1 / -1;grid-row:2}
+#dlg #nextBtn{position:static;grid-column:2;grid-row:1;align-self:end;margin:0 0 4px}
+@media (max-width:700px){#dlg #nextBtn{grid-column:1 / -1;grid-row:3;justify-self:end;margin-top:6px}}
 
 /* ---------- 選單：兩種模式 ---------- */
 .modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -620,7 +641,8 @@ tr.rum td{background:#fff3cf}
 .rgBox{width:100%;border-radius:12px;overflow:hidden;border:3px solid #5e3c1a;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .fdMap .rgBox{border:0;box-shadow:none;border-radius:0}
 .rgMap{display:block;width:100%;height:auto;background:#7cbad8}.rgMap .lyr{transition:transform .25s ease-out}
-.rgLot{cursor:pointer}.rgLot:hover path,.rgLot:focus path{stroke:#c0392b}.rgLot.no{opacity:.45}.rgLot.no:hover path{stroke:#5e3c1a}
+.rgLot{cursor:pointer}.rgLot:hover path,.rgLot:focus path{stroke:#c0392b}.rgLot.no{opacity:.6;filter:grayscale(.85)}.rgLot.no:hover path{stroke:#5e3c1a}
+.rgLotL.no{opacity:.7}
 .rgLotN{font-size:15px;font-weight:900;text-anchor:middle;fill:#2b1a0c;paint-order:stroke;stroke:#fff8e6;stroke-width:4px}
 .rgStar{font-size:13px;text-anchor:middle;fill:#c47a00;paint-order:stroke;stroke:#fff8e6;stroke-width:3px;letter-spacing:1px}
 .rgFe{font-size:24px;text-anchor:middle}.rgFeN{font-size:13px;font-weight:700;text-anchor:middle;transform:translateY(4px);fill:#3b2a1a;paint-order:stroke;stroke:#fff8e6;stroke-width:3px}
@@ -731,6 +753,105 @@ html.uiq .modeBtn:hover{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) brightness
 html.uiq .modeBtn.locked,html.uiq .modeBtn:disabled{filter:grayscale(.7) brightness(.8)}
 .uico{display:none}
 html.uiq .em{display:none}html.uiq .uico{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;background:center/contain no-repeat}
+#fdMap .twPin.shopNo{opacity:.45;filter:grayscale(1)}
+/* ===== 城鎮地圖的生命感 ===== */
+.rgLife .hs{transform-box:view-box}
+.rgLife .hs.k-boat{animation:hsBob 3.2s ease-in-out infinite}
+.rgLife .hs.k-tree{animation:hsSway 4.5s ease-in-out infinite}
+.rgLife .hs.k-animal{animation:hsBreath 2.8s ease-in-out infinite}
+.rgLife .hs.k-cart{animation:hsJig 1.6s ease-in-out infinite}
+.rgLife .hs.k-people{animation:hsBreath 2.2s ease-in-out infinite}
+.rgLife .hs.hit.k-bld{animation:hsWobble .75s ease-out}
+.rgLife .hs.hit.k-boat{animation:hsRock .75s ease-out}
+.rgLife .hs.hit.k-tree{animation:hsShake .7s ease-out}
+.rgLife .hs.hit.k-animal,.rgLife .hs.hit.k-people,.rgLife .hs.hit.k-cart{animation:hsHop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hsBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(-1.2deg)}}
+@keyframes hsSway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
+@keyframes hsBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.01,1.025)}}
+@keyframes hsJig{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px) rotate(.4deg)}}
+@keyframes hsWobble{0%{transform:scale(1,1)}20%{transform:scale(1.04,.94) rotate(-2.5deg)}45%{transform:scale(.97,1.05) rotate(2deg)}70%{transform:scale(1.01,.99) rotate(-1deg)}100%{transform:none}}
+@keyframes hsRock{0%{transform:none}25%{transform:rotate(-5deg) translateY(-3px)}55%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}100%{transform:none}}
+@keyframes hsShake{0%,100%{transform:none}15%{transform:rotate(-4deg)}35%{transform:rotate(3.5deg)}55%{transform:rotate(-2.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes hsHop{0%{transform:none}40%{transform:translateY(-12px) scale(1.03,.98)}70%{transform:translateY(0) scale(1.04,.95)}100%{transform:none}}
+.rgLife .hsHit{cursor:pointer}
+.rgBub{animation:rgBubIn .3s cubic-bezier(.3,1.6,.5,1)}.rgBub.out{opacity:0;transition:opacity .35s}
+.rgBub.hawk path{fill:#fffdf3}.rgBub.info path{fill:#fff4d0;stroke:#8a5a2e}
+.rgBubT{font-size:15px;font-weight:800;text-anchor:middle;fill:#3a2410;font-family:inherit}
+@keyframes rgBubIn{from{transform:scale(.4);opacity:0}}
+.rgBub{transform-box:fill-box;transform-origin:50% 100%}
+.rgP{animation:rgPuff 1s ease-out forwards}
+@keyframes rgPuff{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.rgGull{fill:none;stroke:#3b3b3b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.rgSpark{fill:#ffffff;animation:rgSpark 1.6s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes rgSpark{0%{opacity:0;transform:scale(.2)}40%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
+.rgSmoke{fill:#f4efe6;animation:rgSmoke 3s ease-out forwards}
+@keyframes rgSmoke{0%{opacity:.75;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(8px,-46px) scale(3)}}
+.rgWalker{pointer-events:none;filter:drop-shadow(0 2px 1px rgba(40,20,0,.35))}
+@media (prefers-reduced-motion:reduce){.rgLife .hs{animation:none!important}}
+/* ===== v4.1 美化包：側欄圖示、空格、字母牌、檢定結果、季節、星等 ===== */
+.phI,.seI{display:none}
+html.uipl .phE{display:none}
+html.uipl .phI{display:inline-block;width:30px;height:30px;vertical-align:-8px;margin-right:4px;background:center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+html.uipl .phI.quest{background-image:url("assets/ui/ico_quest.png")}html.uipl .phI.progress{background-image:url("assets/ui/ico_progress.png")}
+html.uipl .phI.bag{background-image:url("assets/ui/ico_bag.png")}html.uipl .phI.treasure{background-image:url("assets/ui/ico_treasure.png")}
+html.uipl .phI.howto{background-image:url("assets/ui/ico_howto.png")}
+html.uipl .slot.empty{opacity:.8}
+html.uipl .letter{background-image:url("assets/mini/tile_letter.png")}
+html.uipl .letter.wrong{background-image:url("assets/mini/tile_letter.png")}
+.exResult{display:block;width:100%;max-width:440px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:3px solid #5e3c1a;box-shadow:0 4px 12px rgba(0,0,0,.3);margin:0 auto 10px}
+html.uipl .seE{display:none}
+html.uipl .seI{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;background:center/contain no-repeat}
+html.uipl .seI.rice{background-image:url("assets/trade/season_rice.png")}html.uipl .seI.deer{background-image:url("assets/trade/season_deer.png")}
+html.uipl .seI.fish{background-image:url("assets/trade/season_fish.png")}html.uipl .seI.newyear{background-image:url("assets/trade/season_newyear.png")}
+html.uipl .seI.typhoon{background-image:url("assets/trade/season_typhoon.png")}
+.stars{display:inline-flex;gap:1px;vertical-align:-3px;white-space:nowrap}.stars img{width:1.05em;height:1.05em}
+/* ===== v4.1 介面美化：開始畫面、爭霸賽選項、小遊戲卡片 ===== */
+/* 開始畫面、開場標題：標題圖不要太高，下方留位置給製作／贊助字樣，不會壓到按鈕 */
+#tap .titleLogo,#introTitle .titleLogo{width:auto;max-width:min(88vw,820px);max-height:min(46vh,440px)}
+#tap{padding-bottom:clamp(110px,17vh,170px)}
+#introTitle{padding-bottom:clamp(110px,17vh,170px)}
+#tap .credit,#intro .credit{bottom:clamp(22px,4vh,46px)}
+#introTitle .yrs{display:table;margin:6px auto 4px;padding:12px 64px 14px;background:url("assets/ui/ribbon_title.png") center/100% 100% no-repeat;color:#fff4d6;font-weight:700;font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 2px rgba(80,20,0,.8)}
+/* 木頭大按鈕換成遊戲按鈕圖 */
+html.uiimg .woodBtn{background:none;border-radius:0;border-style:solid;border-width:18px 46px;border-color:#7a4f12;border-image:url("assets/ui/btn_main.png") 34 82 fill / 18px 46px stretch;box-shadow:none;padding:4px 18px;color:#4a2408;text-shadow:0 1px 0 rgba(255,240,200,.8);filter:drop-shadow(0 6px 6px rgba(20,10,0,.5));animation:woodPulse 2.2s ease-in-out infinite}
+html.uiimg .woodBtn::before,html.uiimg .woodBtn::after{display:none}
+html.uiimg .woodBtn:active{border-image-source:url("assets/ui/btn_main_press.png");transform:translateY(3px)}
+@keyframes woodPulse{50%{filter:drop-shadow(0 6px 6px rgba(20,10,0,.5)) drop-shadow(0 0 14px rgba(255,210,100,.7))}}
+/* 航海爭霸賽的答案方塊：和劇情選項一樣的卷軸框 */
+html.uiq .rcOpt{position:relative;background:none;border-style:solid;border-radius:0;border-width:12px 30px;border-image:url("assets/quiz/option.png") 40 86 fill / 12px 30px stretch;box-shadow:none;filter:drop-shadow(0 3px 3px rgba(40,20,0,.3));padding:6px 8px;min-height:72px}
+html.uiq .rcOpt:hover:not(:disabled){background:none;border-image-source:url("assets/quiz/option_hover.png");filter:drop-shadow(0 0 8px rgba(255,200,60,.8))}
+html.uiq .rcOpt.right{background:none;border-image-source:url("assets/quiz/option_right.png")}
+html.uiq .rcOpt.wrong{background:none;border-image-source:url("assets/quiz/option_wrong.png")}
+html.uiq .rcOpt.right::after,html.uiq .rcOpt.wrong::after{content:"";position:absolute;right:-30px;top:50%;width:56px;height:56px;margin-top:-28px;background:url("assets/quiz/stamp_right.png") center/contain no-repeat}
+html.uiq .rcOpt.wrong::after{background-image:url("assets/quiz/stamp_wrong.png")}
+/* 小遊戲卡片（分類、小屋、農田）：羊皮紙木框 */
+html.uiq .itemCard,html.uiq .hut,html.uiq .plot{background:none;border-radius:0;border-style:solid;border-color:#9b7444;border-width:14px;border-image:url("assets/ui/panel.png") 56 fill / 14px stretch;box-shadow:none;filter:drop-shadow(0 4px 5px rgba(40,20,0,.35))}
+html.uiq .itemCard{padding:0}
+html.uiq .hut{padding:0}
+html.uiq .itemCard:hover:not(:disabled),html.uiq .hut:hover:not(:disabled){filter:drop-shadow(0 0 10px rgba(255,200,60,.85))}
+html.uiq .itemCard{position:relative}
+html.uiq .itemCard.right{filter:drop-shadow(0 0 10px rgba(61,139,61,.95))}
+html.uiq .itemCard.wrong{filter:drop-shadow(0 0 10px rgba(192,57,43,.95))}
+html.uiq .itemCard.right::after,html.uiq .itemCard.wrong::after{content:"";position:absolute;right:-18px;top:-18px;width:52px;height:52px;background:url("assets/quiz/stamp_right.png") center/contain no-repeat}
+html.uiq .itemCard.wrong::after{background-image:url("assets/quiz/stamp_wrong.png")}
+html.uiq .letter.wrong{background:url("assets/ui/check_off.png") center/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(192,57,43,.95))}
+html.uiq .plot .psign{background:url("assets/ui/tab_on.png") center/100% 100% no-repeat;color:#4a2408;padding:4px 18px}
+/* 拼字遊戲的字母牌 */
+html.uiq .letter{border:0;border-radius:0;background:url("assets/ui/check_off.png") center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,20,0,.35));color:#4a2408}
+html.uiq .letter:hover:not(:disabled){filter:drop-shadow(0 0 8px rgba(255,200,60,.85))}
+/* ===== v4.1 第二批素材：航海爭霸賽（assets/race/）、航行事件插圖（assets/event/） ===== */
+.skI{display:none}
+html.uirc .skI{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;background:center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+html.uirc .ske{display:none}
+html.uirc .skI.wind{background-image:url("assets/race/skill_wind.png")}html.uirc .skI.fast{background-image:url("assets/race/skill_fast.png")}
+html.uirc .skI.shield{background-image:url("assets/race/skill_shield.png")}html.uirc .skI.eye{background-image:url("assets/race/skill_eye.png")}
+html.uirc .skI.combo{background-image:url("assets/race/skill_combo.png")}
+html.uirc .rcRoute{height:92px;background:#2f78a3 url("assets/race/race_sea.jpg") 0 center/auto 100% repeat-x;animation:rcSeaMove 40s linear infinite}
+@keyframes rcSeaMove{to{background-position:-1104px center}}
+html.uirc .rcSea{display:none}
+html.uirc .rcShip{font-size:0;top:4px;width:96px;height:82px;margin-left:-10px;background:url("assets/race/race_ship.png") center/contain no-repeat;animation:rcBob 2.4s ease-in-out infinite}
+@keyframes rcBob{50%{transform:translateY(-3px) rotate(-1.5deg)}}
+.evPic{display:block;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:3px solid #5e3c1a;box-shadow:0 4px 12px rgba(0,0,0,.3);margin:0 auto 12px}
 /* ===== v4.1 新素材：經商（assets/trade/）、獎勵（assets/reward/）、登入（assets/login/）。沒有圖就維持原本的樣子 ===== */
 .aico,.tro,.rwArt,.lgI{display:none}
 html.uitr .trAct .ae{display:none}
@@ -774,7 +895,7 @@ html.uiq .uico.av{background-image:url("assets/menu/ico_avatar.png")}html.uiq .u
 html.uiq #muteBtn{font-size:0;width:40px;height:40px;padding:0;background:url("assets/menu/ico_sound_on.png") center/contain no-repeat}
 html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
 </style>
-<script>(function(){[["uiimg","assets/ui/btn_main.png"],["uiq","assets/quiz/option.png"],["uitr","assets/trade/act_trade.png"],["uirw","assets/reward/trophy_gold.png"],["uilg","assets/login/board.png"]].forEach(function(a){var i=new Image();i.onload=function(){document.documentElement.classList.add(a[0])};i.src=a[1];});})();</script>
+<script>(function(){[["uiimg","assets/ui/btn_main.png"],["uiq","assets/quiz/option.png"],["uitr","assets/trade/act_trade.png"],["uirw","assets/reward/trophy_gold.png"],["uilg","assets/login/board.png"],["uirc","assets/race/skill_wind.png"],["uipl","assets/ui/ico_quest.png"]].forEach(function(a){var i=new Image();i.onload=function(){document.documentElement.classList.add(a[0])};i.src=a[1];});})();</script>
 </head>
 <body>
 
@@ -884,15 +1005,15 @@ html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
       <div class="zoomHint">雙指或滾輪縮放・拖曳移動地圖</div>
     </div>
     <div id="side">
-      <h3 style="margin-top:0">🎯 目前任務</h3>
+      <h3 style="margin-top:0"><i class="phI quest"></i><span class="phE">🎯</span> 目前任務</h3>
       <div id="mission"></div>
-      <h3>🗺️ 任務進度</h3>
+      <h3><i class="phI progress"></i><span class="phE">🗺️</span> 任務進度</h3>
       <ul id="checklist"></ul>
-      <h3>🎒 背包</h3>
+      <h3><i class="phI bag"></i><span class="phE">🎒</span> 背包</h3>
       <div class="slots" id="bag"></div>
-      <h3>💎 寶物</h3>
+      <h3><i class="phI treasure"></i><span class="phE">💎</span> 寶物</h3>
       <div class="slots" id="treasures"></div>
-      <h3>💡 怎麼玩</h3>
+      <h3><i class="phI howto"></i><span class="phE">💡</span> 怎麼玩</h3>
       <div class="hintTxt">點地圖上的地點就能移動過去。發亮的地點是下一個目的地。進到地點後，注意畫面上的 ✨ 閃光，那是寶物！</div>
     </div>
   </div>
@@ -1720,9 +1841,9 @@ function updateAll(){
   $('#checklist').innerHTML = STAGES.slice(0,8).map((s,i)=>`<li class="${i<S.stage?'done':i===S.stage?'now':''}">${i<S.stage?'✅':i===S.stage?'▶️':'⬜'} ${s.t}</li>`).join('');
   const bagIds=['cattle','pea','waxapple','mango','bible'];
   $('#bag').innerHTML = bagIds.map(id=>{ const it=ITEMS[id], has=S.bag.includes(id);
-    return `<div class="slot ${has?'':'empty'}">${has?pic(ASSET.item+id+'.png',it.e):'<span class="pic">❔</span>'}<span>${has?it.n:'？'}</span></div>`; }).join('');
+    return `<div class="slot ${has?'':'empty'}">${has?pic(ASSET.item+id+'.png',it.e):pic('assets/ui/slot_empty.png','❔')}<span>${has?it.n:'？'}</span></div>`; }).join('');
   $('#treasures').innerHTML = Object.entries(TREASURES).map(([id,t])=>{ const has=S.treasures.includes(id);
-    return `<div class="slot ${has?'':'empty'}" title="${has?t.d:'還沒找到'}">${has?pic(ASSET.tre+id+'.png',t.e):'<span class="pic">❔</span>'}<span>${has?t.n:'？'}</span></div>`; }).join('');
+    return `<div class="slot ${has?'':'empty'}" title="${has?t.d:'還沒找到'}">${has?pic(ASSET.tre+id+'.png',t.e):pic('assets/ui/slot_empty.png','❔')}<span>${has?t.n:'？'}</span></div>`; }).join('');
   renderMap();
   if (!$('#scene').classList.contains('on')) Music.play(S.ended?null:'map');
 }
@@ -1899,6 +2020,10 @@ function boatGame(){
     let flagGot=S.treasures.includes('flag'); const wake=[], splash=[];
     if (flagGot) $('#bFlag').textContent='✅ 已經拿到令旗';
     const flagImg=new Image(); flagImg.src=ASSET.tre+'flag.png';
+    // v4.1 水道素材（assets/boat/）：有圖用圖，沒圖維持程式畫的
+    const BI={}; ['boat_player','sand_rock','sand_shell','sand_grass','sand_wood','finish_taijiang'].forEach(n=>{ const im=new Image(); im.onload=()=>BI[n]=im; im.src='assets/boat/'+n+'.png'; });
+    let sandPat=null; { const im=new Image(); im.onload=()=>{ sandPat=cx.createPattern(im,'repeat'); }; im.src='assets/boat/sand_tile.jpg'; }
+    const bImg=(n,x,y,w)=>{ const im=BI[n]; if(!im) return false; const h=w*im.height/im.width; cx.drawImage(im,x-w/2,y-h/2,w,h); return true; };
     const kd=e=>{ if(e.key==='ArrowLeft'){L=true;started=true;e.preventDefault();} if(e.key==='ArrowRight'){R=true;started=true;e.preventDefault();} };
     const ku=e=>{ if(e.key==='ArrowLeft')L=false; if(e.key==='ArrowRight')R=false; };
     document.addEventListener('keydown',kd); document.addEventListener('keyup',ku);
@@ -1916,6 +2041,10 @@ function boatGame(){
       cx.closePath();
     }
     function drawShip(sx, sy, tilt){
+      if (BI.boat_player){ const im=BI.boat_player, h=72, w=h*im.width/im.height;
+        cx.save(); cx.translate(sx, sy); cx.rotate(tilt);
+        cx.fillStyle='rgba(0,40,70,.25)'; cx.beginPath(); cx.ellipse(3,6,w*.42,h*.44,0,0,7); cx.fill();
+        cx.drawImage(im, -w/2, -h/2-2, w, h); cx.restore(); return; }
       cx.save(); cx.translate(sx, sy); cx.rotate(tilt);
       cx.fillStyle='rgba(0,40,70,.25)'; cx.beginPath(); cx.ellipse(3,6,14,30,0,0,7); cx.fill();   // 影子
       cx.fillStyle='#7a4a22'; cx.strokeStyle='#3b2410'; cx.lineWidth=1.6;   // 船身
@@ -1932,11 +2061,13 @@ function boatGame(){
       const sx = shake>0 ? (Math.random()-.5)*8 : 0;
       cx.setTransform(K,0,0,K,0,0); cx.save(); cx.translate(sx,0);
       // 沙洲
-      const g=cx.createLinearGradient(0,0,W,0); g.addColorStop(0,'#e9d2a0'); g.addColorStop(.5,'#f1ddb0'); g.addColorStop(1,'#e6cc96'); cx.fillStyle=g; cx.fillRect(-10,0,W+20,H);
+      if (sandPat){ const TS=200; sandPat.setTransform(new DOMMatrix().translate(0, (dist % TS)).scale(TS/512)); cx.fillStyle=sandPat; cx.fillRect(-10,-10,W+20,H+20); }
+      else { const g=cx.createLinearGradient(0,0,W,0); g.addColorStop(0,'#e9d2a0'); g.addColorStop(.5,'#f1ddb0'); g.addColorStop(1,'#e6cc96'); cx.fillStyle=g; cx.fillRect(-10,0,W+20,H); }
       for (let wy=Math.floor((dist-40)/22)*22; wy<dist+H+40; wy+=22){   // 沙紋、貝殼、草叢、石頭
         const sy=wy2sy(wy), r1=rnd(wy), r2=rnd(wy+7.7), r3=rnd(wy+3.3);
-        cx.strokeStyle='rgba(170,130,70,.28)'; cx.lineWidth=1.2; const rx=r1*W; cx.beginPath(); cx.moveTo(rx-14,sy); cx.quadraticCurveTo(rx,sy-4,rx+14,sy); cx.stroke();
+        if (!sandPat){ cx.strokeStyle='rgba(170,130,70,.28)'; cx.lineWidth=1.2; const rx=r1*W; cx.beginPath(); cx.moveTo(rx-14,sy); cx.quadraticCurveTo(rx,sy-4,rx+14,sy); cx.stroke(); }
         const ox=r2*W, c=center(wy), h=half(wy); if (Math.abs(ox-c) < h+26) continue;
+        if (r3<.18 ? bImg('sand_grass',ox,sy-6,28) : r3<.3 ? bImg('sand_rock',ox,sy,24) : r3<.38 ? bImg('sand_shell',ox,sy,16) : r3<.43 ? bImg('sand_wood',ox,sy,34) : false) continue;
         if (r3<.18){ cx.fillStyle='#6f9a3c'; for (let k=-2;k<=2;k++){ cx.beginPath(); cx.moveTo(ox+k*3,sy); cx.quadraticCurveTo(ox+k*5,sy-10,ox+k*6,sy-14); cx.lineTo(ox+k*3+1,sy); cx.fill(); } }
         else if (r3<.3){ cx.fillStyle='#a89a86'; cx.strokeStyle='#6e6152'; cx.lineWidth=1; cx.beginPath(); cx.ellipse(ox,sy,7,5,0,0,7); cx.fill(); cx.stroke(); }
         else if (r3<.38){ cx.fillStyle='#f6e7d0'; cx.strokeStyle='#b8925c'; cx.beginPath(); cx.arc(ox,sy,4,Math.PI,0); cx.closePath(); cx.fill(); cx.stroke(); }
@@ -1963,7 +2094,8 @@ function boatGame(){
       // 終點：臺江內海
       const ey=wy2sy(LEN);
       if (ey>-60){ const eg=cx.createLinearGradient(0,ey-200,0,ey); eg.addColorStop(0,'#2a6f9e'); eg.addColorStop(1,'#3d8fbf'); cx.fillStyle=eg; cx.fillRect(0,-10,W,Math.max(0,ey+10));
-        cx.fillStyle='rgba(255,255,255,.9)'; cx.fillRect(W/2-90, ey-52, 180, 36); cx.strokeStyle='#8a5a2e'; cx.lineWidth=3; cx.strokeRect(W/2-90, ey-52, 180, 36);
+        if (BI.finish_taijiang){ const im=BI.finish_taijiang, fw=270, fh=fw*im.height/im.width; cx.drawImage(im, W/2-fw/2, ey-34-fh/2, fw, fh); }
+        else { cx.fillStyle='rgba(255,255,255,.9)'; cx.fillRect(W/2-90, ey-52, 180, 36); cx.strokeStyle='#8a5a2e'; cx.lineWidth=3; cx.strokeRect(W/2-90, ey-52, 180, 36); }
         cx.fillStyle='#8a2716'; cx.font='bold 20px "Noto Serif TC",serif'; cx.textAlign='center'; cx.fillText('🏁 臺江內海', W/2, ey-27); }
       splash.forEach(p=>{ cx.fillStyle=`rgba(255,255,255,${p.a})`; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); });
       if (!(inv>0 && Math.floor(inv*10)%2)) drawShip(x, SHIPY, vx/900);
@@ -2433,6 +2565,8 @@ async function startGame(){
   setStage(0);
   toast('🎯 第一個任務：到「熱蘭遮城」找荷蘭長官！');
 }
+function sk(n, e){ return `<i class="skI ${n}"></i><span class="ske">${e}</span>`; }   // 技能小圖示（沒圖就用表情符號）
+function evPic(k){ return `<img class="evPic" src="assets/event/ev_${k}.jpg" alt="" onerror="this.remove()">`; }   // 航行事件插圖
 function rkMark(i, e){ return i < 3 ? `<i class="tro t${i + 1}"></i><span class="re">${e}</span>` : e; }   // 前三名：有獎盃圖就用圖
 function rwArt(name, cls){ return `<img class="rwArt ${cls}" src="assets/reward/${name}.png" alt="" onerror="this.remove()">`; }
 function confetti(scr){   // 彩帶從上面飄下來（沒有圖就不顯示）
@@ -2467,7 +2601,7 @@ async function endGame(){
     <div class="total">總分 ${total}</div>
     ${Account.isAdmin() ? `<div class="coinBig">🔑 管理員試玩：這次的 ${coins} 枚金幣不會存入銀行</div>` : `<div class="coinBig">🪙 +${coins} 枚金幣已存入共用銀行${bankErr}<br><small style="font-weight:500">目前存款：${bal} 🪙（和中英快打共用）</small></div>`}
     ${!Account.isAdmin() && vgStage() === 3 ? '<div class="unlockBox">🔓 <b>解鎖了！</b>完成大航海時代的故事，現在可以參加<b>知識檢定</b>，通過後就能創立自己的商鋪。<br><button class="btn" onclick="openExam()">📜 去參加知識檢定</button></div>' : ''}
-    <div class="slots" style="justify-content:center;margin:8px 0">${Object.entries(TREASURES).map(([id,t])=>S.treasures.includes(id)?`<div class="slot">${pic(ASSET.tre+id+'.png',t.e)}<span>${t.n}</span></div>`:`<div class="slot empty"><span class="pic">❔</span><span>？</span></div>`).join('')}</div>`;
+    <div class="slots" style="justify-content:center;margin:8px 0">${Object.entries(TREASURES).map(([id,t])=>S.treasures.includes(id)?`<div class="slot">${pic(ASSET.tre+id+'.png',t.e)}<span>${t.n}</span></div>`:`<div class="slot empty">${pic('assets/ui/slot_empty.png','❔')}<span>？</span></div>`).join('')}</div>`;
   show('end'); confetti('#end');
 }
 
@@ -2590,8 +2724,8 @@ async function startRace(){
 }
 function updSkillBtn(){
   const b = $('#rcSkillBtn');
-  if (R.hints || roleOf(R.role).id === 'hunter'){ b.textContent = `🏹 山林之眼（剩 ${R.hints} 次）`; b.disabled = !R.hints || R.lock; b.onclick = useHint; }
-  else if (roleOf(R.role).id === 'navy'){ b.textContent = `🛡️ 鐵甲 ×${R.shields}`; b.disabled = true; b.onclick = null; }
+  if (R.hints || roleOf(R.role).id === 'hunter'){ b.innerHTML = `${sk('eye','🏹')} 山林之眼（剩 ${R.hints} 次）`; b.disabled = !R.hints || R.lock; b.onclick = useHint; }
+  else if (roleOf(R.role).id === 'navy'){ b.innerHTML = `${sk('shield','🛡️')} 鐵甲 ×${R.shields}`; b.disabled = true; b.onclick = null; }
 }
 function raceLeft(){ return Math.max(0, R.total - (performance.now() - R.t0) / 1000); }
 function raceTick(){
@@ -2631,7 +2765,7 @@ async function answer(o, b){
     if (role.id === 'navigator' && elapsedRace <= 20) gain *= 2;
     if (role.id === 'merchant' && R.combo % 5 === 0) gain += 150;
     R.dist += gain; b.classList.add('right'); sfx('correct');
-    $('#rcFb').innerHTML = `<span style="color:#1f7a3a">✅ +${gain} 浬${mult > 1 ? `　🌬️ 順風 ×${mult}` : ''}${speed ? `　⚡ 快答 +${speed}` : ''}</span>`;
+    $('#rcFb').innerHTML = `<span style="color:#1f7a3a">✅ +${gain} 浬${mult > 1 ? `　${sk('wind','🌬️')} 順風 ×${mult}` : ''}${speed ? `　${sk('fast','⚡')} 快答 +${speed}` : ''}</span>`;
     updRoute(true);
     await sleep(650);
   } else {
@@ -2639,10 +2773,10 @@ async function answer(o, b){
     R.cur.opts.find(x => x.ok).btn.classList.add('right');
     let kept = false;
     if (R.shields > 0 && R.combo > 0){ R.shields--; kept = true; } else R.combo = 0;
-    $('#rcFb').innerHTML = `<span style="color:#c0392b">❌ ${kept ? `🛡️ 鐵甲擋下了！連續答對保留（剩 ${R.shields}）` : '擱淺了！停船 2 秒'}</span><br><small style="font-size:15px;color:#6b4a24;font-weight:600">${esc(R.cur.q[2])}</small>`;
+    $('#rcFb').innerHTML = `<span style="color:#c0392b">❌ ${kept ? `${sk('shield','🛡️')} 鐵甲擋下了！連續答對保留（剩 ${R.shields}）` : '擱淺了！停船 2 秒'}</span><br><small style="font-size:15px;color:#6b4a24;font-weight:600">${esc(R.cur.q[2])}</small>`;
     await sleep(kept ? 1500 : 2200);
   }
-  $('#rcDist').textContent = R.dist; $('#rcCombo').textContent = R.combo + (R.combo >= 3 ? ' 🔥' : '');
+  $('#rcDist').textContent = R.dist; $('#rcCombo').innerHTML = R.combo + (R.combo >= 3 ? ' ' + sk('combo','🔥') : '');
   if (R.on) nextQ();
 }
 const PORTS = ['大員','赤崁','新港','鹿耳門','打狗','澎湖','笨港','淡水','雞籠','三貂角','蘇澳','長崎','廈門','馬尼拉','巴達維亞'];
@@ -3069,6 +3203,8 @@ function tseasonF(g, p, m){
   if (['manila','batavia'].includes(p) && ['deer','sugar','jerky','sulfur','gold'].includes(g) && (m >= 10 || m <= 3)) f *= 1.1;   // 東北季風南下
   return f;
 }
+const SEASON_ICO = {'🌾':'rice', '🦌':'deer', '🐟':'fish', '🧧':'newyear', '🌀':'typhoon'};
+function seasonTag(t){ const e = Object.keys(SEASON_ICO).find(k => t.startsWith(k)); return e ? `<i class="seI ${SEASON_ICO[e]}"></i><span class="seE">${e}</span>${esc(t.slice(e.length))}` : esc(t); }
 function tseasonTags(m = tmonth()){
   const t = [];
   if (m >= 12 || m <= 4) t.push('🌾 甘蔗收成季'); if (m >= 11 || m <= 3) t.push('🦌 獵鹿季'); if (m === 12 || m === 1) t.push('🐟 烏魚季');
@@ -3352,7 +3488,10 @@ const TREGION = {
 });
 const TROAD_STYLE = {cart:'stroke:#8a5a2b;stroke-width:7;stroke-linecap:round;fill:none', trail:'stroke:#8a5a2b;stroke-width:3.5;stroke-dasharray:2 9;stroke-linecap:round;fill:none',
   ferry:'stroke:#ffffff;stroke-width:3;stroke-dasharray:10 8;fill:none;opacity:.9', water:'stroke:#5fa8cf;stroke-width:16;stroke-linecap:round;fill:none', wharf:'stroke:#6b4423;stroke-width:9;fill:none'};
+let STARIMG = false; { const im = new Image(); im.onload = () => STARIMG = true; im.src = 'assets/ui/star_on.png'; }
 const starStr = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const starHtml = n => `<span class="stars" title="${n} 星">${[0,1,2,3,4].map(i => `<img src="assets/ui/star_${i < n ? 'on' : 'off'}.png" alt="${i < n ? '★' : '☆'}" onerror="this.replaceWith(this.alt)">`).join('')}</span>`;
+const starSvg = n => [0,1,2,3,4].map(i => `<image href="assets/ui/star_${i < n ? 'on' : 'off'}.png" x="${-34 + i * 14}" y="47" width="13" height="13"/>`).join('');
 /* 畫出紙雕區域地圖。opts.pick(lot)：可以選的地段；opts.mark：{lotId:'own'|'other'} */
 /* 生圖的紙雕區域地圖（assets/region/region_<據點>.jpg）：地段對準圖上的空地；沒有圖時用程式畫的地圖 */
 const TREGION_IMG = {
@@ -3380,6 +3519,134 @@ const TWX_ORDER = ['sun','rain','fog','dry','cold','storm'];
 let WX_IMG = null; { const im = new Image(); im.onload = () => WX_IMG = true; im.onerror = () => WX_IMG = false; im.src = 'assets/ui/weather.png'; }
 const wxIco = (w, px = 22) => WX_IMG ? `<span class="wxI" style="width:${px}px;height:${px}px;background-size:${px * 6}px ${px}px;background-position:-${TWX_ORDER.indexOf(w) * px}px 0"></span>` : TWX[w].e;
 const wxSvg = (w, x, y, sz) => WX_IMG ? `<svg x="${x}" y="${y}" width="${sz}" height="${sz}" viewBox="${TWX_ORDER.indexOf(w) * 128} 0 128 128"><image href="assets/ui/weather.png" width="768" height="128"/></svg>` : '';
+/* ===== 城鎮地圖的生命感：資料（座標是 800×480 地圖座標） =====
+   hs：可以點的東西 [種類, x, y, 寬, 高, 說明]。種類：bld 建築會搖、boat 船會漂、animal 動物會跳、cart 牛車會晃、people 人會跳、tree 樹會擺
+   hawk：叫賣泡泡 [x, y, [台詞…]]；smoke：冒煙的位置；road：路人走的路線（有 assets/town/ 的人物圖時才會出現） */
+const RGLIFE = {
+  tayouan:{hs:[['boat',25,105,95,80,'荷蘭東印度公司的大帆船，載鹿皮和糖回歐洲。'],['boat',355,85,55,50,'中國的戎克船，從廈門載絲綢、瓷器來大員。'],['boat',388,205,44,26,'往返熱蘭遮城和赤崁的渡船。'],['boat',322,290,54,26,'在臺江內海捕魚的小船。'],['boat',398,338,38,26,'小舢舨。'],['boat',38,312,52,58,'沿海航行的小帆船。'],['boat',248,58,38,28,'小舢舨。'],
+      ['bld',158,108,148,118,'熱蘭遮城：荷蘭人 1624 年起在大員蓋的城堡，是統治臺灣的中心。'],['bld',558,95,92,76,'普羅民遮城：今天的赤崁樓，荷蘭人蓋在臺江內海東岸。'],['bld',630,190,76,52,'糖廍：牛拉石磨把甘蔗榨成汁，再煮成糖。'],['bld',195,228,46,102,'大員市街：漢人和荷蘭人做生意的街道。'],['cart',628,270,78,46,'牛車載甘蔗到糖廍。'],['tree',172,365,64,85,'椰子樹。']],
+    hawk:[[226,248,['鹿皮收購喔！','上好的砂糖！','瓷器便宜賣！']],[668,202,['甘蔗汁現榨！','新糖出爐囉！']]], smoke:[[660,198]],
+    road:[[[240,470],[245,330],[250,285],[300,265]],[[480,470],[520,330],[600,300],[700,300],[800,300]],[[560,90],[540,40],[520,0]]]},
+  kelang:{hs:[['bld',35,15,155,92,'聖薩爾瓦多城：西班牙人 1626 年在和平島蓋的城堡。'],['bld',175,28,60,62,'西班牙傳教士的教堂。'],['boat',288,222,42,32,'凱達格蘭族的小船。'],['boat',328,200,48,56,'小帆船。'],['boat',508,232,46,32,'小船。'],
+      ['bld',378,243,64,48,'雞籠的村落。'],['bld',548,248,84,64,'海邊的人家。'],['bld',205,222,48,34,'曬魚乾的架子。'],['bld',465,238,46,32,'曬魚乾的架子。'],['bld',0,300,180,110,'硫磺礦：硫磺可以做火藥，是很搶手的貨。']],
+    hawk:[[405,246,['硫磺換布喔！','新鮮漁獲！']],[592,252,['曬好的魚乾！','海菜一把一文！']]], smoke:[[42,268],[92,298],[122,343]],
+    road:[[[150,330],[300,300],[460,300],[560,300],[640,280],[740,250]],[[560,300],[520,380],[500,480]]]},
+  tamsui:{hs:[['bld',165,28,180,92,'聖多明哥城：西班牙人 1628 年在淡水蓋的，後來荷蘭人改建（紅毛城）。'],['boat',212,198,74,38,'淡水河上的渡船。'],['bld',298,150,58,46,'渡口的碼頭。'],['bld',278,283,144,62,'淡水河南岸的村落。'],
+      ['bld',598,293,152,82,'八里的考古遺址：挖出很多陶罐和鐵器，是很久以前的人留下的。'],['bld',640,22,120,82,'大屯山的硫磺噴氣孔。']],
+    hawk:[[330,300,['米和菜蔬喔！','好吃的地瓜！']]], smoke:[[702,40],[738,62]],
+    road:[[[100,355],[300,355],[500,365],[650,370],[800,380]],[[250,140],[300,165],[350,180]]]},
+  ponkan:{hs:[['bld',35,285,175,135,'魍港的碉堡：荷蘭人在這裡守港口、防海盜。'],['boat',15,150,95,80,'載貨的戎克船。'],['boat',15,55,55,45,'小帆船。'],['boat',185,240,110,46,'載客的渡船。'],['boat',405,248,66,28,'北港溪上的小船。'],
+      ['cart',410,320,92,50,'牛車把米載到笨港。'],['cart',625,85,66,40,'牛車走在諸羅山的路上。'],['animal',620,335,110,75,'梅花鹿：荷蘭時代臺灣最重要的出口品是鹿皮。'],['bld',660,190,140,70,'平埔族的竹屋。'],['people',545,250,235,90,'平埔族在田裡種稻、種菜。'],['bld',130,95,350,100,'笨港街：漢人商販聚集的市街。']],
+    hawk:[[215,165,['鹿脯！鹿皮！','米糧便宜賣！']],[450,160,['新鮮蔬果！','漁獲剛上岸！']]], smoke:[],
+    road:[[[160,415],[260,392],[400,365],[510,320],[530,250],[528,190],[600,175],[700,112],[790,60]],[[330,190],[420,190],[520,190]]]},
+  takau:{hs:[['bld',308,14,192,68,'荷蘭人的營地，帳篷外有瞭望台。'],['bld',638,32,138,62,'另一座營地。'],['bld',600,145,180,82,'馬卡道族的聚落，屋頂是圓圓的茅草。'],['bld',578,280,172,100,'考古遺址：挖出陶片和石器。'],
+      ['boat',290,200,46,26,'小船。'],['boat',325,214,46,26,'小船。'],['boat',85,372,58,30,'漁船。'],['boat',115,388,56,26,'漁船。'],['bld',15,258,142,102,'打狗的漁村。'],['bld',170,298,56,42,'曬魚的架子。']],
+    hawk:[[120,298,['烏魚子！冬天才有！','鹿肉乾喔！']],[400,186,['貨船到港囉！','卸貨卸貨！']]], smoke:[[676,204]],
+    road:[[[100,240],[150,180],[250,150],[400,120],[430,90]],[[560,150],[600,120],[700,100],[790,60]],[[560,330],[600,360],[650,380]]]},
+  pimaba:{hs:[['bld',410,10,190,80,'荷蘭人來東部探勘金礦的營地。'],['bld',255,140,130,82,'卑南族的家屋。'],['bld',405,110,100,66,'卑南族的家屋。'],['bld',500,165,92,62,'卑南族的家屋。'],
+      ['people',270,180,270,120,'卑南社的市集，大家在交換小米、芋頭和魚。'],['boat',608,278,82,42,'太平洋邊的獨木舟。'],['bld',50,345,150,82,'卑南遺址：好幾千年前留下的石板和石柱。'],['bld',535,268,52,42,'跨過卑南溪的小橋。']],
+    hawk:[[330,198,['小米酒喔！','檳榔、芋頭！']],[455,232,['新鮮的魚！','山豬肉！']]], smoke:[[432,52]],
+    road:[[[150,240],[200,180],[230,100],[300,80]],[[330,350],[450,355],[560,350],[580,320],[600,250],[620,180]],[[100,470],[200,410],[330,350]]]},
+  tolaman:{hs:[['bld',365,15,282,78,'哆囉滿的部落。'],['people',300,228,62,42,'在溪裡淘沙金：用木盤把金沙洗出來。'],['people',205,293,82,66,'淘金的人蹲在溪邊。'],['people',410,278,66,46,'淘金的人。'],['people',468,222,42,30,'淘金的人。'],['bld',535,240,76,52,'跨過溪流的木橋。']],
+    hawk:[[250,298,['找到金沙了！','再洗一盤！']],[440,276,['閃閃發亮！']]], smoke:[],
+    road:[[[520,90],[540,140],[580,200],[600,240],[560,300],[480,380],[400,420],[300,470]],[[600,240],[650,200],[700,120],[720,60]]]},
+  penghu:{hs:[['bld',450,60,122,72,'澎湖天后宮：臺灣最早的媽祖廟之一。'],['bld',245,135,200,120,'澎湖的漁村，牆用咾咕石砌成。'],['bld',225,310,170,110,'荷蘭人在澎湖蓋的城堡。'],['boat',395,238,56,52,'停在港裡的戎克船。'],['boat',450,228,42,36,'小帆船。'],['boat',35,318,78,66,'出海的帆船。'],['boat',718,14,56,52,'遠方的帆船。'],
+      ['bld',600,330,170,90,'石器工坊：澎湖產玄武岩，可以做成石斧。'],['bld',560,80,160,100,'菜宅：用咾咕石圍起來，擋住強風好種菜。']],
+    hawk:[[245,330,['花生！地瓜！','魚乾便宜賣！']]], smoke:[],
+    road:[[[200,100],[280,150],[330,230],[300,300]],[[420,90],[440,170],[470,200]]]}
+};
+/* ===== 城鎮地圖的生命感：畫面 ===== */
+const TOWNSPR = {}; ['walk_merchant','walk_siraya','walk_porter','walk_soldier','ox_cart','deer'].forEach(n => { const im = new Image(); im.onload = () => TOWNSPR[n] = im; im.src = 'assets/town/' + n + '.png'; });
+function rgLifeLayer(p){
+  const L = RGLIFE[p]; if (!L) return '';
+  const masks = L.hs.map(([k, x, y, w, h], i) => `<mask id="hsm-${p}-${i}"><rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="14" fill="#fff" filter="url(#hsFeather)"/></mask>`).join('');
+  const hs = L.hs.map(([k, x, y, w, h], i) => `<g class="hs k-${k}" data-i="${i}" style="transform-origin:${x + w / 2}px ${y + h * (k === 'boat' ? .7 : .96)}px;animation-delay:-${(i * 0.73) % 3}s"><g mask="url(#hsm-${p}-${i})" pointer-events="none"><image href="assets/region/region_${p}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/></g></g>`).join('');
+  const hits = L.hs.map(([k, x, y, w, h], i) => `<rect class="hsHit" data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`).join('');
+  return `<g class="rgLife" data-p="${p}"><defs><filter id="hsFeather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>${masks}</defs>${hs}<g class="rgFx"></g><g class="rgHits">${hits}</g></g>`;
+}
+function rgBubble(fx, x, y, text, cls, ms){
+  const w = Math.min(260, 26 + [...text].length * 15);
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'rgBub ' + (cls || '')); g.setAttribute('transform', `translate(${Math.max(w / 2 + 4, Math.min(796 - w / 2, x))},${Math.max(34, y)})`);
+  g.innerHTML = `<path d="M${-w / 2},-32 h${w} a8,8 0 0 1 8,8 v18 a8,8 0 0 1 -8,8 h${-w / 2 + 10} l-10,10 l-4,-10 h${-w / 2 + 6} a8,8 0 0 1 -8,-8 v-18 a8,8 0 0 1 8,-8z" fill="#fff8e6" stroke="#5e3c1a" stroke-width="2.5"/><text x="0" y="-11" class="rgBubT">${esc(text)}</text>`;
+  fx.appendChild(g); setTimeout(() => { g.classList.add('out'); setTimeout(() => g.remove(), 400); }, ms || 2400); return g;
+}
+function rgPuff(fx, x, y, kind){
+  const n = kind === 'tree' ? 7 : 6;
+  for (let i = 0; i < n; i++){
+    const c = document.createElementNS('http://www.w3.org/2000/svg', kind === 'tree' ? 'ellipse' : 'circle');
+    const a = Math.PI * (1.1 + Math.random() * .8), d = 14 + Math.random() * 22;
+    if (kind === 'tree'){ c.setAttribute('rx', 5); c.setAttribute('ry', 2.6); c.setAttribute('fill', ['#5f8a40','#86ad5b','#a8c96b'][i % 3]); }
+    else { c.setAttribute('r', 4 + Math.random() * 4); c.setAttribute('fill', kind === 'boat' ? '#ffffff' : '#e8d3a6'); }
+    c.setAttribute('class', 'rgP'); c.setAttribute('cx', x); c.setAttribute('cy', y);
+    c.style.setProperty('--dx', `${Math.cos(a) * d * (kind === 'tree' ? 1.4 : 1)}px`); c.style.setProperty('--dy', `${Math.sin(a) * d + (kind === 'tree' ? 30 : 0)}px`);
+    fx.appendChild(c); setTimeout(() => c.remove(), 1000);
+  }
+}
+function rgLifeStart(svg){
+  const lay = svg && svg.querySelector('.rgLife'); if (!lay || lay.dataset.on) return; lay.dataset.on = '1';
+  const p = lay.dataset.p, L = RGLIFE[p], fx = lay.querySelector('.rgFx'), NS = 'http://www.w3.org/2000/svg';
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 點一下：搖晃＋粒子＋說明
+  lay.querySelectorAll('.hsHit').forEach(r => r.addEventListener('click', e => {
+    if (typeof ZOOMDRAG !== 'undefined' && ZOOMDRAG) return;
+    const i = +r.dataset.i, [k, x, y, w, h, cap] = L.hs[i], g = lay.querySelector(`.hs[data-i="${i}"]`);
+    g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); setTimeout(() => g.classList.remove('hit'), 800);
+    try { sfx({boat:'sail', animal:'open', people:'coin', cart:'open', tree:'page'}[k] || 'click'); } catch(_){}
+    rgPuff(fx, x + w / 2, k === 'tree' ? y + h * .3 : y + h * .9, k);
+    if (cap) rgBubble(fx, x + w / 2, y < 90 ? y + h + 40 : y - 4, cap, 'info', 3400);
+    e.stopPropagation();
+  }));
+  if (calm) return;
+  // 海鷗、水面閃光、冒煙、叫賣、路人
+  const water = [];
+  { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = 160; c.height = 96; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 160, 96); const d = x.getImageData(0, 0, 160, 96).data;
+      for (let yy = 0; yy < 96; yy++) for (let xx = 0; xx < 160; xx++){ const o = (yy * 160 + xx) * 4; if (d[o + 2] > 150 && d[o + 2] > d[o] + 40 && d[o + 2] > d[o + 1] + 5) water.push([xx * 5 + 2, yy * 5 + 2]); } } catch(_){} }; im.src = `assets/region/region_${p}.jpg`; }
+  const gulls = [0, 1, 2].map(i => { const g = document.createElementNS(NS, 'path'); g.setAttribute('d', 'M-9,0 q4.5,-6 9,0 q4.5,-6 9,0'); g.setAttribute('class', 'rgGull'); fx.appendChild(g); return {g, x: -60 - i * 260, y: 40 + i * 55 + Math.random() * 40, v: 22 + Math.random() * 14, ph: Math.random() * 6}; });
+  const walkers = [];
+  let last = performance.now(), tHawk = 1.2, tSpark = 0, tSmoke = 0, tWalk = 1.5;
+  function frame(now){
+    if (!svg.isConnected){ return; }
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    gulls.forEach(o => { o.x += o.v * dt; o.ph += dt * 7; if (o.x > 860){ o.x = -40 - Math.random() * 200; o.y = 30 + Math.random() * 160; }
+      o.g.setAttribute('transform', `translate(${o.x.toFixed(1)},${(o.y + Math.sin(o.ph * .25) * 6).toFixed(1)}) scale(1,${(0.55 + Math.abs(Math.sin(o.ph)) * .7).toFixed(2)})`); });
+    if ((tHawk -= dt) <= 0 && L.hawk.length){ const [x, y, ls] = L.hawk[Math.random() * L.hawk.length | 0]; rgBubble(fx, x, y, ls[Math.random() * ls.length | 0], 'hawk', 2300); tHawk = 2.2 + Math.random() * 2; }
+    if ((tSpark -= dt) <= 0 && water.length){ const [x, y] = water[Math.random() * water.length | 0]; const st = document.createElementNS(NS, 'path'); st.setAttribute('d', `M${x},${y - 5} L${x + 1.4},${y - 1.4} L${x + 5},${y} L${x + 1.4},${y + 1.4} L${x},${y + 5} L${x - 1.4},${y + 1.4} L${x - 5},${y} L${x - 1.4},${y - 1.4}Z`); st.setAttribute('class', 'rgSpark'); fx.appendChild(st); setTimeout(() => st.remove(), 1600); tSpark = .18; }
+    if ((tSmoke -= dt) <= 0 && L.smoke.length){ L.smoke.forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x + (Math.random() - .5) * 6); c.setAttribute('cy', y); c.setAttribute('r', 5); c.setAttribute('class', 'rgSmoke'); fx.appendChild(c); setTimeout(() => c.remove(), 3000); }); tSmoke = .7; }
+    // 路人（有 assets/town/ 人物圖才出現）
+    const spr = Object.keys(TOWNSPR).filter(k => k !== 'deer');
+    if (spr.length && L.road.length && (tWalk -= dt) <= 0 && walkers.length < 5){
+      const path = L.road[Math.random() * L.road.length | 0].slice(); if (Math.random() < .5) path.reverse();
+      const k = spr[Math.random() * spr.length | 0], im = document.createElementNS(NS, 'image'), H = k === 'ox_cart' ? 40 : 38, W = H * TOWNSPR[k].width / TOWNSPR[k].height;
+      im.setAttribute('href', `assets/town/${k}.png`); im.setAttribute('width', W); im.setAttribute('height', H); im.setAttribute('class', 'rgWalker'); fx.appendChild(im);
+      walkers.push({im, path, seg: 0, t: 0, W, H, v: k === 'ox_cart' ? 14 : 20 + Math.random() * 8, ph: 0}); tWalk = 3 + Math.random() * 4;
+    }
+    for (let i = walkers.length - 1; i >= 0; i--){ const w = walkers[i], a = w.path[w.seg], b = w.path[w.seg + 1];
+      if (!b){ w.im.remove(); walkers.splice(i, 1); continue; }
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; w.t += w.v * dt / len; w.ph += dt * 10;
+      if (w.t >= 1){ w.seg++; w.t = 0; continue; }
+      const x = a[0] + (b[0] - a[0]) * w.t, y = a[1] + (b[1] - a[1]) * w.t, flip = b[0] < a[0] ? -1 : 1;
+      w.im.setAttribute('transform', `translate(${x.toFixed(1)},${(y - Math.abs(Math.sin(w.ph)) * 2).toFixed(1)}) scale(${flip},1) translate(${-w.W / 2},${-w.H})`); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+/* 地段放到地圖上畫好的空地上：原本的地段搬到最近的空地，多出來的空地變成新地段 */
+const RGPLOTS = {kelang:[[222,277],[655,280],[489,291],[248,330],[362,338],[525,343]],penghu:[[330,125],[165,268],[474,210],[543,220],[533,293]],pimaba:[[91,162],[196,182],[640,170],[335,406],[463,408],[600,363]],ponkan:[[499,142],[563,140],[556,194],[434,202],[369,209],[301,213]],takau:[[399,150],[328,156],[506,163],[528,374],[252,378],[178,375]],tamsui:[[405,167],[470,167],[535,167],[135,345],[195,345],[537,347]],tayouan:[[687,142],[276,240],[549,262],[558,352],[240,368]],tolaman:[[370,173],[468,173],[645,177],[550,360],[435,413]]};
+(function(){
+  const NM = {kelang:'雞籠', penghu:'澎湖', pimaba:'卑南', ponkan:'笨港', takau:'打狗', tamsui:'淡水', tayouan:'大員', tolaman:'哆囉滿'};
+  for (const p in RGPLOTS){
+    const IM = TREGION_IMG[p], R = TREGION[p]; if (!IM || !R) continue;
+    const plots = RGPLOTS[p].map(([x, y]) => [x, y + 6]), pairs = [], uL = new Set(), uP = new Set();
+    R.lots.forEach((l, i) => { const o = IM.lots[l.id]; if (o) plots.forEach((q, j) => pairs.push([Math.hypot(o[0] - q[0], o[1] - q[1]), i, j])); });
+    pairs.sort((a, b) => a[0] - b[0]);
+    for (const [d, i, j] of pairs){ if (d > 120 || uL.has(i) || uP.has(j)) continue; uL.add(i); uP.add(j); IM.lots[R.lots[i].id] = plots[j]; }
+    let n = 0;
+    plots.forEach((q, j) => { if (uP.has(j)) return; const id = 'plot' + (++n); R.lots.push({id, n: '新墾地' + '一二三四五六'[n - 1], now: '還沒有人開墾的空地', star: n % 2 ? 1 : 2, x: q[0], y: q[1]}); IM.lots[id] = q; });
+  }
+})();
+let LOTIMG = false; { const im = new Image(); im.onload = () => LOTIMG = true; im.src = 'assets/trade/lot_3.png'; }   // 地段房子圖（紙雕風）
+let LOCKIMG = false; { const im = new Image(); im.onload = () => LOCKIMG = true; im.src = 'assets/trade/lot_lock.png'; }
 function regionSVG(p, opts = {}){
   const R = TREGION[p], wk = twxAt(p), W = TWX[wk], IM = REGION_OK[p] && TREGION_IMG[p];
   const pos = l => IM && IM.lots[l.id] ? IM.lots[l.id] : [l.x, l.y];
@@ -3388,27 +3655,31 @@ function regionSVG(p, opts = {}){
   const shallow = R.land.concat(R.sand || []).map(d => `<path d="${d}" fill="#a8d5ea" stroke="#a8d5ea" stroke-width="54" stroke-linejoin="round"/>`).join('') + R.land.concat(R.sand || []).map(d => `<path d="${d}" fill="#c4e4f2" stroke="#c4e4f2" stroke-width="26" stroke-linejoin="round"/>`).join('');
   const lots = R.lots.map(l => {
     const own = opts.mark && opts.mark[l.id], can = opts.can ? opts.can(l) : true, [x, y] = pos(l);
-    return `<g class="rgLot ${own ? 'own' : ''} ${can ? '' : 'no'} ${IM ? 'img' : ''}" data-lot="${l.id}" data-zx="${x}" data-zy="${y}" transform="translate(${x},${y})" tabindex="0">
+    return `<g class="rgLot ${own ? 'own' : ''} ${can ? '' : 'no'} ${IM ? 'img' : ''}" data-lot="${l.id}" data-zx="${x}" data-zy="${y}" transform="translate(${x},${y})${IM ? ' scale(.86)' : ''}" tabindex="0">
       <ellipse cx="0" cy="22" rx="30" ry="8" fill="rgba(60,35,10,.25)"/>
-      <path d="M-22,18 L-22,-4 L0,-22 L22,-4 L22,18Z" fill="#a8885a" transform="translate(0,5)"/><path d="M-22,18 L-22,-4 L0,-22 L22,-4 L22,18Z" fill="${own ? '#ffd76a' : '#fff6dc'}" stroke="#5e3c1a" stroke-width="3" filter="url(#ppShadow)"/><path d="M-26,-2 L0,-26 L26,-2" fill="none" stroke="#b5442f" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="-7" y="4" width="14" height="14" fill="#8a5a2b"/>
+      ${LOTIMG ? `${own ? '<ellipse cx="0" cy="4" rx="40" ry="30" fill="rgba(255,215,106,.55)" filter="url(#ppShadow)"/>' : ''}<image class="rgLotImg" href="assets/trade/lot_${Math.min(5, Math.max(1, l.star))}.png" x="-36" y="-46" width="72" height="72"/>`
+      : `<path d="M-22,18 L-22,-4 L0,-22 L22,-4 L22,18Z" fill="#a8885a" transform="translate(0,5)"/><path d="M-22,18 L-22,-4 L0,-22 L22,-4 L22,18Z" fill="${own ? '#ffd76a' : '#fff6dc'}" stroke="#5e3c1a" stroke-width="3" filter="url(#ppShadow)"/><path d="M-26,-2 L0,-26 L26,-2" fill="none" stroke="#b5442f" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="-7" y="4" width="14" height="14" fill="#8a5a2b"/>`}
+      ${can ? '' : (LOCKIMG ? `<image href="assets/trade/lot_lock.png" x="10" y="-40" width="30" height="30"/>` : `<g transform="translate(24,-26)"><circle r="14" fill="#fff6dc" stroke="#5e3c1a" stroke-width="2.5"/><path d="M-5,-1 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#5e3c1a" stroke-width="2.5"/><rect x="-7" y="-1" width="14" height="10" rx="2" fill="#c08a3a" stroke="#5e3c1a" stroke-width="2"/></g>`)}
       ${own ? `<path d="M14,-20 L14,-52" stroke="#5e3c1a" stroke-width="3"/><path d="M14,-52 L44,-44 L14,-36Z" fill="#c0392b" stroke="#5e3c1a" stroke-width="2"/>` : ''}
-      <text y="40" class="rgLotN">${esc(l.n)}</text><text y="58" class="rgStar">${starStr(l.star)}</text></g>`; }).join('');
+      </g>`; }).join('');
+  const lotLabs = R.lots.map(l => { const [x, y] = pos(l), can = opts.can ? opts.can(l) : true;
+    return `<g class="rgLotL ${can ? '' : 'no'}" transform="translate(${x},${y})${IM ? ' scale(.86)' : ''}" pointer-events="none"><text y="40" class="rgLotN">${esc(l.n)}</text>${STARIMG ? starSvg(l.star) : `<text y="58" class="rgStar">${starStr(l.star)}</text>`}</g>`; }).join('');
   return `<svg class="rgMap" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet">
     <defs><filter id="ppShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="4" dy="9" stdDeviation="5" flood-color="#2b1a0c" flood-opacity=".45"/></filter><filter id="ppSoft"><feGaussianBlur stdDeviation="1.2"/></filter>
       <pattern id="ppWave" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0,12 Q15,2 30,12 T60,12" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/></pattern>
       <filter id="ppGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
     <rect x="-2000" y="-2000" width="4800" height="4480" fill="#7cbad8"/><rect x="-2000" y="-2000" width="4800" height="4480" fill="url(#ppWave)"/>
-    ${IM ? `<image href="assets/region/region_${p}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/>
+    ${IM ? `<image href="assets/region/region_${p}.jpg" x="0" y="0" width="800" height="480" preserveAspectRatio="none"/>${rgLifeLayer(p)}
     <g>${IM.labs.map(([x, y, t]) => `<text class="rgILab" x="${x}" y="${y}">${esc(t)}</text>`).join('')}</g>
-    <g>${lots}</g>` : `
+    <g>${lots}</g><g>${lotLabs}</g>` : `
     <g class="lyr" data-d="2" filter="url(#ppSoft)">${shallow}</g>
     <g class="lyr" data-d="4">${paper(R.land, 'land')}${paper(R.sand || [], 'sand')}</g>
     <g class="lyr" data-d="7">${(R.water || []).map(d => `<path d="${d}" fill="#7cbad8" stroke="#5e9fc0" stroke-width="2"/>`).join('')}${paper(R.hill || [], 'hill')}</g>
     <g class="lyr" data-d="9">${R.roads.map(r => `<path d="${r.d}" style="${TROAD_STYLE[r.k]}"/>`).join('')}</g>
     <g class="lyr" data-d="11">${R.feats.map(f => `<g data-zx="${f.x}" data-zy="${f.y}" transform="translate(${f.x},${f.y})"><circle r="21" fill="#a8885a" cy="4"/><circle r="21" fill="#fff8e6" stroke="#c99a4a" stroke-width="2" filter="url(#ppShadow)"/><text class="rgFe" y="9">${f.e}</text><text class="rgFeN" y="34">${esc(f.n)}</text></g>`).join('')}
       ${R.labels.map(l => l.t ? `<text class="rgLab" x="${l.x}" y="${l.y}">${esc(l.t)}</text>` : '').join('')}</g>
-    <g class="lyr" data-d="14">${lots}</g>
+    <g class="lyr" data-d="14">${lots}${lotLabs}</g>
     <rect x="-400" y="-400" width="1600" height="1280" fill="#fff" filter="url(#ppGrain)" pointer-events="none"/>`}
     <g transform="translate(14,14)"><rect width="150" height="44" rx="10" fill="rgba(255,250,235,.92)" stroke="#5e3c1a" stroke-width="2"/>${WX_IMG ? `${wxSvg(wk, 8, 6, 32)}<text x="48" y="29" class="rgWx">${W.n}</text>` : `<text x="12" y="29" class="rgWx">${W.e} ${W.n}</text>`}</g>
   </svg>`;
@@ -3466,7 +3737,7 @@ function zoomable(box, W, H, max = 4){
   return z;
 }
 function regionParallax(box){
-  const svg = box.querySelector('.rgMap'); if (!svg) return;
+  const svg = box.querySelector('.rgMap'); if (!svg) return; rgLifeStart(svg);
   svg.onpointermove = e => { if (ZOOMDRAG || e.buttons) return; const r = svg.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
     svg.querySelectorAll('.lyr').forEach(g => { const d = +g.dataset.d; g.setAttribute('transform', `translate(${(-dx * d).toFixed(1)},${(-dy * d).toFixed(1)})`); }); };
   svg.onpointerleave = () => svg.querySelectorAll('.lyr').forEach(g => g.removeAttribute('transform'));
@@ -3530,7 +3801,10 @@ const REVIEW = [
   ['🗺️ 當時的地名', '<b>大員</b>＝臺南安平、<b>赤崁</b>＝臺南市區、<b>雞籠</b>＝基隆、<b>打狗</b>＝高雄、<b>笨港</b>＝雲林北港、<b>社寮島</b>＝和平島。葡萄牙水手稱讚臺灣是 <b>Ilha Formosa（美麗之島）</b>。臺灣海峽又叫<b>黑水溝</b>。'],
   ['🌏 大航海時代的世界', '帆船靠<b>風力</b>和<b>季風</b>航行，用<b>羅盤</b>判斷方向。<b>西班牙大帆船</b>從美洲運<b>白銀</b>到馬尼拉；<b>荷蘭東印度公司</b>總部在<b>巴達維亞</b>；1639 年日本<b>鎖國</b>，只准荷蘭和中國船到長崎；鄭經時期<b>英國東印度公司</b>在臺灣設商館。']
 ];
+const GUEST_SHOP = ['tayouan','kelang','tamsui','ponkan','takau','pimaba','tolaman','penghu'];   // 單機版：8 個地區全部開放   // 免登入版只開放這兩個地區開商鋪
+function shopOK(p){ return !CONFIG.guest || GUEST_SHOP.includes(p); }
 function vgStage(s = Account.save() || {}){
+  if (CONFIG.guest) return s.vg_trade && s.vg_trade.v === 2 ? 5 : 4;   // 免登入版：經商模式直接解鎖
   if (Account.isAdmin() || Account.isTeacher()) return s.vg_trade && s.vg_trade.v === 2 ? 5 : 4;   // 管理員、老師：不用先玩劇情和檢定，直接創立據點
   if (!(s.vg_voyage && s.vg_voyage.plays > 0)) return 2;
   if (!(s.vg_exam && s.vg_exam.pass)) return 3;
@@ -3597,7 +3871,7 @@ async function examEnd(){
   const e = await saveExam(x => { x.tries = (x.tries || 0) + 1; x.best = Math.max(x.best || 0, EX.ok); x.last = Date.now(); if (pass){ x.pass = true; x.passAt = Date.now(); x.needReview = false; } else x.needReview = true; });
   jingle(pass ? 'win' : 'lose', pass ? 'victory' : 'wrong'); refreshTradeBtn();
   $('#exBody').innerHTML = `<div class="exResult ${pass ? 'pass' : 'fail'}"><div class="exScore">${EX.ok} / ${EXAM_N}</div>
-    <h3 class="serif">${pass ? '🎉 通過檢定！' : '😅 差一點點！'}</h3>
+    <img class="exResult" src="assets/quiz/result_${pass ? 'pass' : 'retry'}.jpg" alt="" onerror="this.remove()"><h3 class="serif">${pass ? '🎉 通過檢定！' : '😅 差一點點！'}</h3>
     ${pass ? `<div class="licWrap"><img src="assets/ui/license.png" alt="" onerror="this.parentNode.classList.add('noimg')"><div class="licTxt"><b>通商執照</b><span>${esc(Account.short ? Account.short() : '')}</span><small>大航海時代知識檢定 ${EX.ok}／${EXAM_N}</small></div></div>` : ''}
     <p>${pass ? '商人公會發給你一張<b>「通商執照」</b>！現在可以在臺灣選一個地方，創立你自己的商鋪了。' : `要答對 ${EXAM_PASS} 題才能通過。先把答錯的題目看一看，再讀完<b>重點整理卡</b>，就能再考一次！`}</p></div>
     ${EX.wrong.length ? `<h4>答錯的題目</h4><div class="exWrong">${EX.wrong.map(w => `<div><b>${esc(w.q)}</b><br>✅ ${esc(w.a)}　<small>${esc(w.ex)}</small></div>`).join('')}</div>` : ''}
@@ -3640,11 +3914,12 @@ function fdRender(){
   const old = (Account.save().vg_trade || {}).v === 1;
   $('#fdMap').classList.remove('zoomed'); $('#fdMap').innerHTML = twMapSVG({over:false, here:FD.p});
   zoomable($('#fdMap'), 440, 700, 3);
-  $('#fdMap').querySelectorAll('.twPin').forEach(g => g.onclick = () => { if (ZOOMDRAG) return; FD.p = g.dataset.p; sfx('click'); fdRender(); });
+  $('#fdMap').querySelectorAll('.twPin').forEach(g => { if (!shopOK(g.dataset.p)) g.classList.add('shopNo'); g.onclick = () => { if (ZOOMDRAG) return; FD.p = g.dataset.p; sfx('click'); fdRender(); }; });
   if (!FD.p){
-    $('#fdInfo').innerHTML = `<h3 class="serif">🏪 選一個地方創立本店</h3><p>恭喜通過檢定！你可以在臺灣的 <b>8 個據點</b>中選一個，當作自己商鋪的「本店」。</p>
+    $('#fdInfo').innerHTML = `<h3 class="serif">🏪 選一個地方創立本店</h3><p>${CONFIG.guest ? '歡迎來到大航海時代！' : '恭喜通過檢定！'}你可以在臺灣的 <b>${CONFIG.guest ? GUEST_SHOP.length : 8} 個據點</b>中選一個，當作自己商鋪的「本店」。</p>
       <p>👉 點左邊地圖上的據點，看看那裡的歷史、特產和史前遺址。</p>
       <ul><li>本店所在地的<b>本地特產</b>進貨價 <b>−20%</b>。</li><li>本店<b>店面免費</b>，但只能選 <b>★3 以下</b>的地段；好地段要自己賺錢再去開分店。</li><li>據點選了之後<b>不能改</b>（要改請老師在管理頁重設）。</li></ul>
+      ${CONFIG.guest && GUEST_SHOP.length < 8 ? `<p class="exPrev">🌐 免登入版只開放 <b>${GUEST_SHOP.map(k => TPORTS[k].n).join('、')}</b> 兩個地區開商鋪；其他地方可以航行去交易。</p>` : ''}
       ${old ? '<p class="exPrev">📦 你之前玩過小商人：銀兩、貨物、船都會保留，舊的商鋪會變成分店。</p>' : ''}`;
     return;
   }
@@ -3652,8 +3927,8 @@ function fdRender(){
   $('#fdInfo').innerHTML = `<h3 class="serif">${P.e} ${P.n}<small>（今 ${P.now}・${P.area}）</small></h3>
     <p>📜 ${esc(P.hist)}</p><p>🧺 <b>本地特產：</b>${local.map(g => `${TGOODS[g].e}${TGOODS[g].n}${TGOODS[g].months ? '（' + TGOODS[g].months.join('、') + ' 月）' : ''}`).join('、') || '—'}</p>
     <p>🏺 <b>史前遺址：</b>${esc(P.site)}</p><p>💡 ${esc(P.tip)}</p>
-    <div class="exBtns"><button class="btn" id="fdGo">🗺️ 進入區域地圖選地段</button></div>`;
-  $('#fdGo').onclick = fdRegion;
+    <div class="exBtns">${shopOK(FD.p) ? '<button class="btn" id="fdGo">🗺️ 進入區域地圖選地段</button>' : `<p class="exPrev">🔒 免登入版只能在 <b>${GUEST_SHOP.map(k => TPORTS[k].n).join('、')}</b> 開本店，請選這兩個地方。</p>`}</div>`;
+  if ($('#fdGo')) $('#fdGo').onclick = fdRegion;
 }
 function fdRegion(){
   const p = FD.p, P = TPORTS[p];
@@ -3666,9 +3941,9 @@ function fdRegion(){
   $('#fdMap').querySelectorAll('.rgLot').forEach(g => g.onclick = () => {
     if (ZOOMDRAG) return;
     const l = TREGION[p].lots.find(x => x.id === g.dataset.lot);
-    if (l.star > 3){ toast(`🔒 ${l.n} 是 ${starStr(l.star)} 的熱門地段，本店不能開在這裡。<small>之後賺了錢，可以來這裡開分店！</small>`, 3200); return; }
+    if (l.star > 3){ toast(`🔒 ${l.n} 是 ${starHtml(l.star)} 的熱門地段，本店不能開在這裡。<small>之後賺了錢，可以來這裡開分店！</small>`, 3200); return; }
     sfx('click');
-    gateModal(`🏪 在${P.n}創立本店？`, `<div class="trShopNow"><span class="pic huge">🧺</span><div><b>${esc(l.n)}　${starStr(l.star)}</b><small>${l.now ? esc(l.now) + '<br>' : ''}${TSTAR[l.star].n}・每天收入 ×${TSTAR[l.star].inc}<br>本店店面免費。確定之後<b>不能更改</b>喔！</small></div></div>
+    gateModal(`🏪 在${P.n}創立本店？`, `<div class="trShopNow"><span class="pic huge">🧺</span><div><b>${esc(l.n)}　${starHtml(l.star)}</b><small>${l.now ? esc(l.now) + '<br>' : ''}${TSTAR[l.star].n}・每天收入 ×${TSTAR[l.star].inc}<br>本店店面免費。確定之後<b>不能更改</b>喔！</small></div></div>
       <div class="avNick shopNm">🏪 幫你的商鋪取名字（商號）<input id="fdShopIn" maxlength="10" placeholder="例如：${esc(SHOP_IDEAS[Math.random() * SHOP_IDEAS.length | 0])}" value="${esc(myShopName())}"><small>最多 10 個字，之後還可以改。不填就叫「${esc(myNick() || Account.short())}商行」</small></div>`,
       [['✅ 就是這裡！', () => fdConfirm(p, l.id)], ['再想想', gateClose, 'alt']]);
   });
@@ -3813,7 +4088,7 @@ function trRender(soft){
   const P = TPORTS[TS.port], ship = TSHIPS[TS.ship], se = tseasonTags(), used = tcargoN(TS), W = TWX[twxAt(TS.port)];
   $('#trWhoAva').innerHTML = avatarSVG(myAvatar()); $('#trWho').textContent = (TS.shopName ? `「${TS.shopName}」` : '') + whoName();
   $('#trDate').innerHTML = tdateStr(TS.day);
-  $('#trSeason').innerHTML = `${se.s}・${se.w}`; $('#trSeason').title = se.t.join(' '); $('#trSeasonTag').textContent = se.t.slice(0, 3).join(' ') || '一般時節';
+  $('#trSeason').innerHTML = `${se.s}・${se.w}`; $('#trSeason').title = se.t.join(' '); $('#trSeasonTag').innerHTML = se.t.slice(0, 3).map(seasonTag).join(' ') || '一般時節';
   $('#trCash').innerHTML = silver(TS.cash); $('#trWorth').innerHTML = silver(tworth(TS));
   $('#trShip').innerHTML = `${tshipPic(TS.ship,'shIco')}<span>${ship.n}<small>貨艙 ${used}／${ship.cap}</small></span>`;
   if (!soft){
@@ -3877,18 +4152,19 @@ function trRegion(p){
   const P = TPORTS[p], W = TWX[twxAt(p)], here = p === TS.port, sh = TS.shops[p], d = tdist(TS.port, p), reach = TSHIPS[TS.ship].reach.includes(p);
   const mark = sh ? {[sh.lot]:'own'} : {};
   trModal(`${P.e} ${P.n}<small>　今 ${P.now}・由「${truler(p, TS.day)}」管理</small>`,
-    `<div class="rgBox">${regionSVG(p, {mark})}</div>
+    `<div class="rgBox">${regionSVG(p, shopOK(p) ? {mark} : {mark, can: () => false})}</div>
      <div class="rgInfo"><div>${wxIco(twxAt(p), 22)} <b>${W.n}</b>：${W.d}</div>${P.hist ? `<div>📜 ${esc(P.hist)}</div>` : ''}${P.site ? `<div>🏺 史前遺址：${esc(P.site)}</div>` : ''}
-     <div>${sh ? `🏪 你的${sh.home ? '本店' : '分店'}：${esc(tlotOf(p, sh.lot).n)} ${starStr(tlotOf(p, sh.lot).star)}・Lv${sh.lv}` : here ? '👉 點地圖上的房子，可以在這裡<b>開分店</b>。交通越好（★越多）店面越貴、收入越多。' : `🏪 要人在${P.n}才能在這裡開分店。`}</div></div>`,
+     <div>${!shopOK(p) && !sh ? `🔒 免登入版只開放 ${GUEST_SHOP.map(k => TPORTS[k].n).join('、')} 開商鋪；這裡可以航行來交易。` : sh ? `🏪 你的${sh.home ? '本店' : '分店'}：${esc(tlotOf(p, sh.lot).n)} ${starHtml(tlotOf(p, sh.lot).star)}・Lv${sh.lv}` : here ? '👉 點地圖上的房子，可以在這裡<b>開分店</b>。交通越好（★越多）店面越貴、收入越多。' : `🏪 要人在${P.n}才能在這裡開分店。`}</div></div>`,
     [...(here ? [['💰 在這裡交易', () => { trClose(); trMktOpen(); }]] : []), ['📈 看行情', () => trRemote(p)], ...(here ? [] : [[reach ? `⛵ 航向${P.n}（${d} 天）` : '🔒 船太小到不了', () => { if (reach) trGo(p); }, reach ? '' : 'alt']]), ['◀ 回地圖', trClose, 'alt']]);
   $('#trModal').classList.add('full'); zoomable($('#trMBody .rgBox'), 800, 480, 4); regionParallax($('#trMBody'));
   document.querySelectorAll('#trMBody .rgLot').forEach(g => g.onclick = () => {
     if (ZOOMDRAG) return;
     const l = TREGION[p].lots.find(x => x.id === g.dataset.lot);
-    if (sh){ toast(sh.lot === l.id ? `🏪 這是你的${sh.home ? '本店' : '分店'}` : `${esc(l.n)} ${starStr(l.star)}：每個據點只能開一間店`, 2200); return; }
-    if (!here){ toast(`📍 ${esc(l.n)} ${starStr(l.star)}：店面 ${tlotCost(p, l.star).toLocaleString()} 兩。要先航行到${P.n}才能開店喔！`, 2600); return; }
+    if (sh){ toast(sh.lot === l.id ? `🏪 這是你的${sh.home ? '本店' : '分店'}` : `${esc(l.n)} ${starHtml(l.star)}：每個據點只能開一間店`, 2200); return; }
+    if (!shopOK(p)){ toast(`🔒 免登入版只開放 ${GUEST_SHOP.map(k => TPORTS[k].n).join('、')} 開商鋪，這裡可以來交易喔！`, 2800); return; }
+    if (!here){ toast(`📍 ${esc(l.n)} ${starHtml(l.star)}：店面 ${tlotCost(p, l.star).toLocaleString()} 兩。要先航行到${P.n}才能開店喔！`, 2600); return; }
     const cost = tlotCost(p, l.star);
-    trModal(`🏪 在${P.n}開分店？`, `<div class="trShopNow"><span class="pic huge">🏗️</span><div><b>${esc(l.n)}　${starStr(l.star)}</b><small>${l.now ? esc(l.now) + '<br>' : ''}${TSTAR[l.star].n}：店面 <b>${cost.toLocaleString()} 兩</b>、每天收入 ×${TSTAR[l.star].inc}<br>開店後每天有收入，在自己店裡買貨也便宜 3%。</small></div></div>`,
+    trModal(`🏪 在${P.n}開分店？`, `<div class="trShopNow"><span class="pic huge">🏗️</span><div><b>${esc(l.n)}　${starHtml(l.star)}</b><small>${l.now ? esc(l.now) + '<br>' : ''}${TSTAR[l.star].n}：店面 <b>${cost.toLocaleString()} 兩</b>、每天收入 ×${TSTAR[l.star].inc}<br>開店後每天有收入，在自己店裡買貨也便宜 3%。</small></div></div>`,
       [[`開店 ${cost.toLocaleString()} 兩`, () => { if (topenShop(TS, l.id)){ sfx('buildshop'); toast(`🏪 ${P.n}的分店開張了！`); trSaveSoon(); trRender(); trRegion(p); } else { sfx('error'); toast('💰 銀子不夠！', 1600); } }, TS.cash >= cost ? '' : 'alt'], ['再想想', () => trRegion(p), 'alt']]);
   });
 }
@@ -3926,12 +4202,13 @@ async function trGo(dest){
   for (const p of r.pend){
     sfx('crash');
     const ok = await trQuiz(p.k === 'storm' ? '🌀 遇到颱風了！' : '🏴‍☠️ 海盜來了！',
-      p.k === 'storm' ? `前面有颱風，大約會打壞 <b>${p.lost}</b> 件貨物。<b>答對就能找到避風港躲過！</b>` : `海盜要搶走 <b>${p.amt.toLocaleString()}</b> 兩銀子！<b>答對就能想辦法甩開他們！</b>`, anyQ());
+      p.k === 'storm' ? `${evPic('typhoon')}前面有颱風，大約會打壞 <b>${p.lost}</b> 件貨物。<b>答對就能找到避風港躲過！</b>` : `${evPic('pirate')}海盜要搶走 <b>${p.amt.toLocaleString()}</b> 兩銀子！<b>答對就能想辦法甩開他們！</b>`, anyQ());
     lines.push(ok ? `<div class="trEv">${p.k === 'storm' ? '⛵ 答對了！你找到避風港，躲過了颱風。' : '⚔️ 答對了！你巧妙地甩開了海盜。'}</div>` : `<div class="trEv ${p.k}">${tapply(TS, p)}</div>`);
   }
   trSaveSoon(); Music.play(trPortMusic()); Amb.play('harbor'); trRender(); sfx('arrive');
   const tip = TTIPS[(TS.voyages - 1) % TTIPS.length];
-  const evs = lines.join('') + r.ev.map(e => `<div class="trEv ${e.k}">${e.t}</div>`).join('');
+  const evk = r.ev.find(e => e.k === 'wind') ? 'wind' : r.ev.find(e => e.k === 'pirate0') ? 'pirate_scared' : '';
+  const evs = (evk ? evPic(evk) : '') + lines.join('') + r.ev.map(e => `<div class="trEv ${e.k}">${e.t}</div>`).join('');
   await new Promise(res => trModal(`⚓ 抵達 ${tportName(dest, TS.day)}`, `${evs || '<div class="trEv">🌊 一路平安，順利抵達！</div>'}
     <div class="trSum">航行 ${r.days} 天・付船員薪水 ${silver(r.wage)}${r.income ? `・商鋪收入 +${silver(r.income)}` : ''}</div>
     <div class="trTip">📖 商業小知識：${tip}</div>`, [['下一步 ▶', res]]));
@@ -3952,11 +4229,11 @@ function trShops(){
   let top;
   if (sh){ const l = tlotOf(here, sh.lot), up = sh.lv < TSHOP_MAX ? tshopUpCost(here, sh.lv) : 0;
     top = `<div class="trShopNow">${tshopPic(sh.lv,'huge')}<div><b>${tportName(here, TS.day)}的${sh.home ? '本店' : '分店'}：${TSHOP_NAMES[sh.lv]}（Lv${sh.lv}）</b>
-      <small>${esc(l.n)} ${starStr(l.star)}（${TSTAR[l.star].n}，收入 ×${TSTAR[l.star].inc}）<br>伙計 ${tstaff(sh.lv)} 人・每天 +${tshopDaily(here, sh)} 兩；在自己店裡買貨便宜 ${sh.lv * 3}%。</small>
+      <small>${esc(l.n)} ${starHtml(l.star)}（${TSTAR[l.star].n}，收入 ×${TSTAR[l.star].inc}）<br>伙計 ${tstaff(sh.lv)} 人・每天 +${tshopDaily(here, sh)} 兩；在自己店裡買貨便宜 ${sh.lv * 3}%。</small>
       ${up ? `<button class="btn" id="trShopUp" ${TS.cash >= up ? '' : 'disabled'}>升級成${TSHOP_NAMES[sh.lv + 1]}（+${TSHOP_STAFF} 位伙計）：${up.toLocaleString()} 兩</button>` : '<span class="tag">已經是最高等級</span>'}</div></div>`; }
   else top = `<div class="trShopNow"><span class="pic huge">🏗️</span><div><b>${tportName(here, TS.day)}：還沒開店</b><small>打開區域地圖，選一個地段開分店。交通越方便（★越多），店面越貴、收入越多。</small><button class="btn" id="trShopMap">🗺️ 選地段開分店</button></div></div>`;
   const list = Object.entries(TS.shops).map(([p, x]) => { const l = tlotOf(p, x.lot);
-    return `<div class="trCard ${p === here ? 'own' : ''}">${tshopPic(x.lv,'big')}<div><b>${tportName(p, TS.day)}${x.home ? '（本店）' : ''}</b><small>${esc(l.n)} ${starStr(l.star)}・${TSHOP_NAMES[x.lv]} Lv${x.lv}・每天 +${tshopDaily(p, x)} 兩</small></div></div>`; }).join('');
+    return `<div class="trCard ${p === here ? 'own' : ''}">${tshopPic(x.lv,'big')}<div><b>${tportName(p, TS.day)}${x.home ? '（本店）' : ''}</b><small>${esc(l.n)} ${starHtml(l.star)}・${TSHOP_NAMES[x.lv]} Lv${x.lv}・每天 +${tshopDaily(p, x)} 兩</small></div></div>`; }).join('');
   trModal('🏪 我的商鋪', `${top}<h4>我的商鋪（${Object.keys(TS.shops).length} 間）</h4><div class="trCards">${list}</div>`, [['關閉', trClose, 'alt']]);
   const b = $('#trShopUp'); if (b) b.onclick = () => { if (tupShop(TS)){ sfx('buildshop'); jingle('levelup'); toast(`🏪 升級成${TSHOP_NAMES[TS.shops[TS.port].lv]}了！`); trSaveSoon(); trRender(); trShops(); } };
   const m = $('#trShopMap'); if (m) m.onclick = () => trRegion(here);
