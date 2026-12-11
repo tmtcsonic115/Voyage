@@ -742,7 +742,7 @@ html.uiq .opt.wrong::after,html.uiq .tqOpt.wrong::after{background-image:url("as
 @keyframes stampIn{0%{transform:scale(2.4) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:1}}
 html.uiq #dlg{background:none;border-style:solid;border-radius:0;border-width:22px 30px;border-image:url("assets/quiz/dialog.png") 70 90 fill / 22px 30px stretch;box-shadow:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));padding:4px 6px}
 html.uiq #dlgName{top:-30px;left:20px}
-html.uiq .tqQ{border-style:solid;border-width:18px 46px;border-image:url("assets/quiz/scroll_question.png") 60 120 fill / 18px 46px stretch;padding:4px 6px;text-align:center}
+html.uiq .tqQ{border-style:solid;border-width:18px 46px;border-image:url("assets/quiz/scroll_question.png") 60 120 fill / 18px 46px stretch;padding:6px 40px;text-align:center;line-height:1.5}
 html.uiq .modeBtn{border-width:12px;border-image:url("assets/menu/card_frame.png") 72 / 12px stretch;background:url("assets/menu/mode_story.jpg") center/cover no-repeat;background-clip:padding-box;min-height:150px;justify-content:flex-end;padding:0;overflow:hidden;color:#ffe9b8;text-shadow:0 1px 3px #000;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 html.uiq .modeBtn.race{border-image-source:url("assets/menu/card_frame.png");background-image:url("assets/menu/mode_race.jpg")}
 html.uiq .modeBtn.trade{border-image-source:url("assets/menu/card_frame.png");background-image:url("assets/menu/mode_trade.jpg");flex-direction:column;min-height:130px}
@@ -753,14 +753,101 @@ html.uiq .modeBtn:hover{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45)) brightness
 html.uiq .modeBtn.locked,html.uiq .modeBtn:disabled{filter:grayscale(.7) brightness(.8)}
 .uico{display:none}
 html.uiq .em{display:none}html.uiq .uico{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;background:center/contain no-repeat}
+.tPickList{display:grid;gap:8px;max-height:52vh;overflow:auto;margin-top:10px}.tPickList .tPick{text-align:left;width:100%}
+/* ===== 排行榜美化 ===== */
+.lbBox{background:url("assets/ui/panel.png") center/100% 100% no-repeat,linear-gradient(#fbf2d9,#eedaab);border:0;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:22px 30px 20px;border-radius:18px}
+.lbHead{position:relative;justify-content:center;min-height:62px}
+.lbHead h2{display:flex;align-items:center;gap:10px;padding:10px 70px 18px;background:url("assets/ui/ribbon_title.png") center/100% 100% no-repeat;color:#fff8e6!important;font-size:24px!important;text-shadow:0 2px 2px rgba(60,10,0,.7);white-space:nowrap}
+.lbHead h2 .lbTI{height:40px;width:auto;margin:-10px 0 -6px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.lbHead #lbClose{position:absolute;right:0;top:4px}
+.lbTab,.lbPer{border:0;border-radius:0;background:none;border-image:url("assets/ui/tab_off.png") 30 60 fill / 14px 26px;padding:8px 20px;display:inline-flex;align-items:center;gap:6px;color:#6b4a24;cursor:pointer;transition:transform .12s}
+.lbTab:hover,.lbPer:hover{transform:translateY(-2px)}
+.lbTab.on,.lbPer.on{background:none;border-image:url("assets/ui/tab_on.png") 26 74 fill / 14px 36px;padding:8px 34px;color:#5e1d0c;text-shadow:0 1px 0 #fff6d8}
+.lbTab .lbI{display:none;width:26px;height:26px;background:center/contain no-repeat}
+html.uilb .lbTab .lbI{display:inline-block}html.uilb .lbTab .le{display:none}
+.lbTab .lbI.me{background-image:url("assets/ui/lb_me.png")}.lbTab .lbI.cls{background-image:url("assets/ui/lb_class.png")}
+.lbTab .lbI.char{background-image:url("assets/ui/lb_role.png")}.lbTab .lbI.rich{background-image:url("assets/ui/lb_rich.png")}
+#lbGrade{border-image:url("assets/ui/tab_off.png") 30 60 fill / 14px 26px;border-radius:0;padding:6px 18px;background:none;font-weight:800;color:#6b4a24}
+.lbNote{margin:4px 4px 6px}
+.lbList{background:rgba(255,253,245,.88);border:2px solid #b08a55;box-shadow:inset 0 2px 8px rgba(94,60,26,.18);border-radius:12px}
+.lbRow{border-bottom:1px dashed #dcc596;padding:8px 14px;transition:background .15s}
+.lbRow:hover{background:rgba(255,236,190,.45)}
+.lbRow.g1{background:linear-gradient(90deg,rgba(255,214,102,.55),rgba(255,244,214,.15))}
+.lbRow.g2{background:linear-gradient(90deg,rgba(205,214,228,.6),rgba(245,247,250,.15))}
+.lbRow.g3{background:linear-gradient(90deg,rgba(222,160,110,.5),rgba(250,236,222,.15))}
+.lbRow.me{outline:3px solid #e0a526;outline-offset:-3px;background:linear-gradient(90deg,#fff0c2,#fff9e6)}
+.lbRow .av{width:46px;height:46px;border:3px solid #c99a4a;box-shadow:0 0 0 2px #fff4d6,0 2px 4px rgba(60,30,0,.35);background:radial-gradient(#fff6e0,#f0d9a8)}
+.lbRow.g1 .av{border-color:#e6b422}.lbRow.g2 .av{border-color:#aab4c3}.lbRow.g3 .av{border-color:#b9764a}
+.lbRow .rkN{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-size:17px;color:#fff8e6;background:radial-gradient(circle at 35% 30%,#a8743e,#5e3c1a);box-shadow:inset 0 0 0 2px #e2c08a,0 2px 3px rgba(40,20,0,.4);text-shadow:0 1px 1px rgba(0,0,0,.5)}
+html.uilbr .lbRow .rkN{background:url("assets/ui/lb_rank.png") center/contain no-repeat;box-shadow:none;width:42px;height:42px;padding-top:2px}
+.lbRow .sc{font-size:22px}.lbRow .sc small{font-size:12px;letter-spacing:1px}
+.lbEmpty{padding:40px 16px;text-align:center;font-weight:800;color:#8a6438;font-size:17px}
+html.uilbe .lbEmpty::before{content:"";display:block;width:180px;height:180px;margin:0 auto 8px;background:url("assets/ui/lb_empty.png") center/contain no-repeat}
+.lbMe{margin-top:10px;padding:10px 16px;border-radius:10px;background:linear-gradient(#6b4626,#4a2f17);color:#ffe9b8;font-weight:800;text-align:center;box-shadow:inset 0 0 0 2px #c99a4a,0 3px 6px rgba(0,0,0,.3)}
+.lbMe:empty{display:none}
+@media (max-width:640px){.lbHead h2{font-size:18px!important;padding:8px 40px 14px}.lbTab,.lbPer{padding:6px 12px;font-size:14px}}
+@media (min-width:900px){#trModal.full #trMBody{flex-direction:row;gap:12px}#trModal.full #trMBody .rgInfo{flex:0 0 300px;max-height:none;overflow:auto;align-self:stretch;font-size:15px;line-height:1.6}#trModal.full #trMBody .rgInfo>div{margin-bottom:8px}}
+.trTable .cst{display:block;font-size:11px;font-weight:700;color:#8a6438;white-space:nowrap}.trTable .pl{display:block;font-size:12px;font-weight:900;white-space:nowrap}.trTable .pl.up{color:#2e7d32}.trTable .pl.dn{color:#c62828}
+#setBtn{position:fixed;left:10px;bottom:10px;z-index:95;width:48px;height:48px;border-radius:50%;border:3px solid #c99a4a;background:radial-gradient(circle at 35% 30%,#7a522d,#3e2711);color:#ffe9b8;font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer;display:none;transition:transform .2s}
+#setBtn:hover{transform:rotate(40deg)}
+html.uiq #setBtn{font-size:0;background:url("assets/menu/ico_settings.png") center/86% no-repeat,radial-gradient(circle at 35% 30%,#7a522d,#3e2711)}
+body.setOk #setBtn{display:block}
+#setOv{position:fixed;inset:0;z-index:96;background:rgba(4,18,32,.7);display:none;align-items:center;justify-content:center;padding:14px}
+#setOv.on{display:flex}
+.setBox{background:linear-gradient(#fbf2d9,#eedaab);border:3px solid #5e3c1a;box-shadow:0 0 0 5px #c99a4a,0 20px 50px rgba(0,0,0,.6);border-radius:14px;width:min(540px,100%);padding:22px 28px}
+.setHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.setHead h2{margin:0;color:var(--red);font-size:24px}
+.setRow{display:grid;grid-template-columns:110px 1fr 50px;align-items:center;gap:10px;margin:12px 0;font-weight:800;font-size:17px;color:#4a2f17}
+.setRow input{width:100%;accent-color:#8a5a2e;height:26px}.setRow b{text-align:right;font-variant-numeric:tabular-nums}
+.setBtns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.setNote{font-size:13px;color:#8a6438;margin:14px 0 0;line-height:1.5}
+.ownPin .ownBob{animation:ownBob 1.1s ease-in-out infinite}
+@keyframes ownBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ownPin .ownRing{fill:none;stroke:#ffd76a;stroke-width:4;transform:translateY(56px);opacity:0;animation:ownRing 1.6s ease-out infinite}
+@keyframes ownRing{0%{opacity:.9;r:14}100%{opacity:0;r:58}}
+.ownT{font-size:17px;font-weight:900;fill:#fff;text-anchor:middle;font-family:inherit}
+.rgLot.flash{animation:lotFlash .5s ease-in-out 5}
+@keyframes lotFlash{50%{filter:brightness(1.6) drop-shadow(0 0 12px #ffd76a)}}
+.trCard .findShop{margin-top:6px;font-size:13px;padding:4px 12px}
+#trShopHere{flex-wrap:wrap}#trShopHere .findShop{display:block;flex:1 0 100%;margin:8px 0 0;font-size:14px}
+#trSea{background:linear-gradient(#7fc6ee 0%,#bfe4f6 46%,#9fd2ea 50%,#2f78a3 50.2%,#174a6e 100%);overflow:hidden;justify-content:flex-start}
+#trSea .seaWaves{display:none}
+#trSea .vBg{position:absolute;inset:0;display:none;background:url("assets/trade/voyage_bg.jpg") 0 center/auto 100% repeat-x;animation:vPan 60s linear infinite}
+html.uivoy #trSea .vBg{display:block}html.uivoy #trSea :is(.vSun,.vCloud,.vIsle,.vSea){display:none}html.uivoy #trSeaShip{top:52%}#trSea.storm .vBg{filter:brightness(.55) saturate(.6)}
+@keyframes vPan{to{background-position:-3840px center}}
+.vSun{position:absolute;right:14%;top:9%;width:110px;height:110px;border-radius:50%;background:radial-gradient(#fff9d6 30%,#ffe08a 60%,rgba(255,224,138,0) 72%)}
+.vCloud{position:absolute;height:60px;border-radius:60px;background:#fff;opacity:.85;filter:blur(1px);box-shadow:40px -18px 0 6px #fff,90px -4px 0 -4px #fff;animation:vCloud linear infinite}
+.vCloud.c1{top:12%;width:170px;animation-duration:22s}.vCloud.c2{top:24%;width:120px;opacity:.7;animation-duration:30s;animation-delay:-12s}.vCloud.c3{top:6%;width:220px;opacity:.6;animation-duration:38s;animation-delay:-25s}
+@keyframes vCloud{from{transform:translateX(110vw)}to{transform:translateX(-30vw)}}
+.vIsle{position:absolute;left:-10%;right:-10%;top:calc(50% - 46px);height:48px;background:radial-gradient(60px 46px at 12% 100%,#5f8f7a 98%,transparent),radial-gradient(110px 40px at 30% 100%,#6f9d86 98%,transparent),radial-gradient(80px 30px at 72% 100%,#7aa892 98%,transparent),radial-gradient(150px 44px at 88% 100%,#6a957f 98%,transparent);opacity:.7;animation:vIsle 50s linear infinite}
+@keyframes vIsle{to{transform:translateX(-25%)}}
+.vSea{position:absolute;left:0;right:0;bottom:0;animation:vWave linear infinite}
+.vSea.s3{top:50%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40 V120 H0Z' fill='%233d8fc0'/><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='4'/></svg>") 0 0/400px 120px repeat-x,linear-gradient(#3d8fc0,#3d8fc0) 0 110px/100% 100% no-repeat;animation-duration:14s;opacity:.95}
+.vSea.s2{top:60%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40 V120 H0Z' fill='%232a77a8'/><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='4'/></svg>") 0 0/400px 120px repeat-x,linear-gradient(#2a77a8,#2a77a8) 0 110px/100% 100% no-repeat;animation-duration:9s}
+.vSea.s1{top:72%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40 V120 H0Z' fill='%231c5f8c'/><path d='M0 40 Q50 15 100 40 T200 40 T300 40 T400 40' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='4'/></svg>") 0 0/400px 120px repeat-x,linear-gradient(#1c5f8c,#174a6e) 0 110px/100% 100% no-repeat;animation-duration:6s;z-index:3}
+@keyframes vWave{to{background-position:-400px 0,0 110px}}
+#trSeaShip{position:absolute;left:50%;top:47%;height:min(320px,34vh);transform:translateX(-50%);z-index:2;animation:vShipIn 1s ease-out}
+#trSeaShip>*{display:block;height:100%;animation:vBob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+#trSeaShip .pic{font-size:140px}#trSeaShip img{height:100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
+@keyframes vBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2.5deg)}}
+@keyframes vShipIn{from{transform:translateX(-120%)}to{transform:translateX(-50%)}}
+.vGull{position:absolute;width:34px;height:14px;border:3px solid #34404a;border-color:#34404a transparent transparent;border-radius:50% 50% 0 0;animation:vGull 9s linear infinite;z-index:4}
+.vGull::after{content:"";position:absolute;left:28px;top:-3px;width:34px;height:14px;border:3px solid #34404a;border-color:#34404a transparent transparent;border-radius:50% 50% 0 0}
+.vGull.g1{top:20%}.vGull.g2{top:30%;animation-delay:-4s;transform:scale(.7)}
+@keyframes vGull{from{left:-10%}to{left:110%}}
+.vRain{position:absolute;inset:0;display:none;z-index:5;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(255,255,255,.22) 14px 15px);background-size:260px 260px;animation:vRain .4s linear infinite}
+@keyframes vRain{to{background-position:-40px 200px}}
+#trSea.storm{background:linear-gradient(#3b4752 0%,#5f6c77 50%,#2c4a5e 50.2%,#13283a 100%)}#trSea.storm .vRain{display:block}#trSea.storm .vSun{display:none}#trSea.storm .vCloud{background:#8a96a0;box-shadow:40px -18px 0 6px #8a96a0,90px -4px 0 -4px #8a96a0}
+#trSea.storm #trSeaShip>*{animation-duration:1.1s}
+.vHud{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(720px,92vw)}
+.vHud #trSeaTxt{margin:0}
+.vRoute{display:flex;align-items:center;gap:12px;width:100%;font-weight:900;font-size:18px;color:#fff8e6;text-shadow:0 2px 4px rgba(0,0,0,.7)}
+.vBar{position:relative;flex:1;height:14px;border-radius:10px;background:rgba(10,30,50,.55);box-shadow:inset 0 0 0 2px #e2c08a}
+.vBar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:linear-gradient(90deg,#ffd76a,#f0a830);transition:width linear}
+.vBar b{position:absolute;top:50%;left:0;transform:translate(-50%,-60%);font-size:26px;transition:left linear;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+#vDay{font-size:20px;font-weight:900;color:#fff8e6;text-shadow:0 2px 4px rgba(0,0,0,.8)}
 #fdMap .twPin.shopNo{opacity:.45;filter:grayscale(1)}
 /* ===== 城鎮地圖的生命感 ===== */
 .rgLife .hs{transform-box:view-box}
-.rgLife .hs.k-boat{animation:hsBob 3.2s ease-in-out infinite}
-.rgLife .hs.k-tree{animation:hsSway 4.5s ease-in-out infinite}
-.rgLife .hs.k-animal{animation:hsBreath 2.8s ease-in-out infinite}
-.rgLife .hs.k-cart{animation:hsJig 1.6s ease-in-out infinite}
-.rgLife .hs.k-people{animation:hsBreath 2.2s ease-in-out infinite}
 .rgLife .hs.hit.k-bld{animation:hsWobble .75s ease-out}
 .rgLife .hs.hit.k-boat{animation:hsRock .75s ease-out}
 .rgLife .hs.hit.k-tree{animation:hsShake .7s ease-out}
@@ -787,7 +874,6 @@ html.uiq .em{display:none}html.uiq .uico{display:inline-block;width:1.5em;height
 .rgSmoke{fill:#f4efe6;animation:rgSmoke 3s ease-out forwards}
 @keyframes rgSmoke{0%{opacity:.75;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(8px,-46px) scale(3)}}
 .rgWalker{pointer-events:none;filter:drop-shadow(0 2px 1px rgba(40,20,0,.35))}
-@media (prefers-reduced-motion:reduce){.rgLife .hs{animation:none!important}}
 /* ===== v4.1 美化包：側欄圖示、空格、字母牌、檢定結果、季節、星等 ===== */
 .phI,.seI{display:none}
 html.uipl .phE{display:none}
@@ -900,6 +986,16 @@ html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
 <body>
 
 <!-- 點一下開始（讓瀏覽器允許播放音樂） -->
+<button id="setBtn" title="遊戲設定" aria-label="遊戲設定">⚙️</button>
+<div id="setOv"><div class="setBox">
+  <div class="setHead"><h2 class="serif">⚙️ 遊戲設定</h2><button class="btn sm alt" id="setClose">✕ 關閉</button></div>
+  <label class="setRow"><span>🎵 音樂</span><input type="range" id="setMusic" min="0" max="100"><b id="setMusicV"></b></label>
+  <label class="setRow"><span>🔔 音效</span><input type="range" id="setSfx" min="0" max="100"><b id="setSfxV"></b></label>
+  <label class="setRow"><span>🗣️ 角色語音</span><input type="range" id="setVoice" min="0" max="100"><b id="setVoiceV"></b></label>
+  <div class="setBtns"><button class="btn alt" id="setMute">🔇 全部靜音</button><button class="btn alt" id="setFull">⛶ 全螢幕</button></div>
+  <div class="setBtns"><button class="btn" id="setHome">🏠 回主選單</button></div>
+  <p class="setNote">設定會記在這台電腦。遊戲進行到一半回主選單：經商進度會自動存檔；劇情冒險和爭霸賽這一局不會保留。</p>
+</div></div>
 <div id="tap" class="screen on">
   <img class="titleLogo" src="assets/ui/title_logo.png" alt="穿越大航海：福爾摩沙寶物任務">
   <p class="woodBtn">⚓ 點一下開始 ⚓</p>
@@ -922,7 +1018,7 @@ html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
   <div class="credit" id="introCredit" style="display:none">蔣育霖老師製作<small class="sponsor">張育傑教授贊助</small></div>
   <div id="portal"><i></i></div>
   <div id="flash"></div>
-  <video id="introVideo" playsinline preload="none"></video>
+  <video id="introVideo" playsinline preload="auto" src="assets/video/op.mp4"></video>
   <button class="btn sm alt" id="skipIntro">略過 ⏭</button>
 </div>
 
@@ -1085,7 +1181,7 @@ html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
   <div class="lbBox">
     <div class="lbHead"><h2 class="serif" id="lbTitle">📊 排行榜</h2><button class="btn sm alt" id="lbClose">✕ 關閉</button></div>
     <div class="lbTabs">
-      <button class="lbTab on" data-t="me">🏅 個人</button><button class="lbTab" data-t="cls">🏫 班級對抗</button><button class="lbTab" data-t="char">🎭 角色</button><button class="lbTab" data-t="rich">👑 富翁榜</button>
+      <button class="lbTab on" data-t="me"><i class="lbI me"></i><span class="le">🏅</span>個人</button><button class="lbTab" data-t="cls"><i class="lbI cls"></i><span class="le">🏫</span>班級對抗</button><button class="lbTab" data-t="char"><i class="lbI char"></i><span class="le">🎭</span>角色</button><button class="lbTab" data-t="rich"><i class="lbI rich"></i><span class="le">👑</span>富翁榜</button>
       <span class="lbSp"></span>
       <button class="lbPer on" data-p="week">本週</button><button class="lbPer" data-p="all">歷史最佳</button>
       <select id="lbGrade"></select>
@@ -1145,10 +1241,10 @@ html.uiq #muteBtn.off{background-image:url("assets/menu/ico_sound_off.png")}
       <button class="btn sm alt trMktX" id="trMktX">✕ 關閉</button>
       <h3 class="serif"><span class="mktSign">📈 市集行情板</span><small>（買價：你買進的價錢／賣價：你賣出的價錢，單位：兩）</small></h3>
       <div class="trMktNote" id="trMktNote"></div>
-      <div class="trTable"><table><thead><tr><th>商品</th><th>走勢（1 小時）</th><th class="n">買價</th><th>買進</th><th class="n">你有</th><th class="n">賣價</th><th>賣出</th></tr></thead><tbody id="trBody"></tbody></table></div>
+      <div class="trTable"><table><thead><tr><th>商品</th><th>走勢（1 小時）</th><th class="n">買價</th><th>買進</th><th class="n">你有／進價</th><th class="n">賣價（每個賺賠）</th><th>賣出</th></tr></thead><tbody id="trBody"></tbody></table></div>
     </div>
   </div>
-  <div id="trSea"><div class="seaWaves"></div><div id="trSeaShip"></div><div id="trSeaTxt"></div></div>
+  <div id="trSea"><div class="vBg"></div><div class="vSun"></div><div class="vCloud c1"></div><div class="vCloud c2"></div><div class="vCloud c3"></div><div class="vIsle"></div><div class="vSea s3"></div><div class="vSea s2"></div><div id="trSeaShip"></div><div class="vSea s1"></div><div class="vRain"></div><div class="vGull g1"></div><div class="vGull g2"></div><div class="vHud"><div id="trSeaTxt"></div><div class="vRoute"><span id="vFrom"></span><div class="vBar"><i id="vProg"></i><b id="vBoat">⛵</b></div><span id="vTo"></span></div><div id="vDay"></div></div></div>
   <div id="trModal"><div class="trMBox"><h2 class="serif" id="trMTitle"></h2><div id="trMBody"></div><div id="trMBtns"></div></div></div>
 </div>
 
@@ -1430,11 +1526,13 @@ function fmt(sec){ sec=Math.max(0,Math.floor(sec)); return String(sec/60|0).padS
    音樂與音效（有 mp3 就播放，沒有就用合成音效）
    ========================================================= */
 let AC;
+const SETV = (() => { const d = {music:.5, sfx:1, voice:1}; try { return Object.assign(d, JSON.parse(localStorage.getItem('vgSettings') || '{}')); } catch(e){ return d; } })();   // 音量設定（0～1）
 function beep(f=660, d=.12, type='sine', v=.14, delay=0){
   try{
     AC = AC || new (window.AudioContext||window.webkitAudioContext)();
     if (AC.state === 'suspended') AC.resume();
     const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=f;
+    if (!SETV.sfx) return; v *= SETV.sfx;
     const t=AC.currentTime+delay; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d+.02);
   }catch(e){}
@@ -1467,7 +1565,7 @@ let lastSfx = {};
 function sfx(n){
   if (!soundOn) return;
   const now = performance.now(); if (lastSfx[n] && now - lastSfx[n] < 70) return; lastSfx[n] = now;   // 同一個音效不重複疊在一起
-  if (SFX_OK[n]) { const c=SFX_OK[n].cloneNode(); c.volume=.75; c.play().catch(()=>{}); }
+  if (SFX_OK[n]) { const c=SFX_OK[n].cloneNode(); c.volume=Math.min(1, .75 * SETV.sfx); c.play().catch(()=>{}); }
   else if (SYNTH[n]) SYNTH[n]();
 }
 if (window.matchMedia && matchMedia('(hover: hover)').matches) document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('.btn,.modeBtn,.trAct,.opt,.choice'); if (b && b !== sfx.hov){ sfx.hov = b; sfx('hover'); } else if (!b) sfx.hov = null; });
@@ -1477,16 +1575,16 @@ function jingle(n, fb){
   if (!soundOn) return; const a = JINGLE[n]; if (!a){ if (fb) sfx(fb); return; }
   Music.duck = true; if (Music.el) Music.fade(Music.el, Music.vol * .25);
   clearTimeout(jingle.t); jingle.t = setTimeout(() => { Music.duck = false; if (Music.el) Music.fade(Music.el, Music.vol); }, (a.duration || 6) * 1000);
-  a.currentTime = 0; a.volume = .9; a.play().catch(() => {});
+  a.currentTime = 0; a.volume = Math.min(1, .9 * SETV.sfx); a.play().catch(() => {});
 }
 /* 環境音（港口、海上）：疊在背景音樂下面，音量很小 */
-const Amb = { cur:null, el:null, cache:{}, vol:.35,
+const Amb = { cur:null, el:null, cache:{}, vol:.7 * SETV.music,
   play(n){ if (this.cur === n) return; this.cur = n; if (this.el) Music.fade(this.el, 0, true); this.el = null; if (!soundOn || !n) return;
     let a = this.cache[n]; if (!a){ a = new Audio(ASSET.audio + 'amb_' + n + '.mp3'); a.loop = true; this.cache[n] = a; }
     a.volume = 0; a.play().then(() => Music.fade(a, this.vol)).catch(() => {}); this.el = a; },
   sync(){ const n = this.cur; this.cur = null; if (soundOn) this.play(n); else if (this.el){ this.el.pause(); this.el = null; } } };
 const Music = {
-  cur:null, el:null, vol:.4, cache:{},
+  cur:null, el:null, vol:.8 * SETV.music, cache:{},
   play(name){
     if (this.cur === name) return;
     this.cur = name;
@@ -1505,7 +1603,7 @@ const Music = {
     a._fadeT = setInterval(() => { n++; a.volume = Math.min(1, Math.max(0, a.volume + step)); if (n >= 15){ clearInterval(a._fadeT); if (stop) a.pause(); } }, 40);
   },
   toggle(){
-    soundOn = !soundOn; $('#muteBtn').textContent = soundOn ? '🔊' : '🔇'; $('#muteBtn').classList.toggle('off', !soundOn);
+    soundOn = !soundOn; if (!soundOn) VO.stop(); $('#muteBtn').textContent = soundOn ? '🔊' : '🔇'; $('#muteBtn').classList.toggle('off', !soundOn);
     if (!soundOn && this.el){ this.el.pause(); }
     else if (soundOn){ const n=this.cur; this.cur=null; this.play(n); }
     Amb.sync();
@@ -1886,12 +1984,24 @@ function setDlg(who, html, next=true){
   $('#nextBtn').style.display = next ? 'inline-block' : 'none';
   document.querySelectorAll('.actor').forEach(a => a.classList.toggle('talk', a.dataset.n===who));
 }
+/* ===== 角色語音 ===== */
+const VOMAP = {"荷蘭東印度公司從1624年開始在臺南安平的沙洲上蓋了一座":"vo_narrator_01","咦你是從哪裡來的小孩衣服好奇怪":"vo_dutch_governor_01","我我好像穿越時空了要怎麼樣才能回家":"vo_kid_01","先幫我一個忙吧我們荷蘭人從海外帶了一些動物和作物到福爾摩":"vo_dutch_governor_02","請找出4樣荷蘭人從海外帶來臺灣的東西城堡市集裡有2樣普羅":"vo_dutch_governor_03","做得好另外2樣在普羅民遮城的花園裡找到後再拿回來給我":"vo_dutch_governor_04","還差2樣喔去普羅民遮城的花園找找看":"vo_dutch_governor_05","黃牛豌豆蓮霧芒果全部找齊了太感謝你了":"vo_dutch_governor_06","對了我們的傳教士在西拉雅族的新港社教大家讀書寫字他說不定":"vo_dutch_governor_07","小孩不可以亂跑先去熱蘭遮城找長官報到":"vo_dutch_guard_01","荷蘭人在赤崁蓋了普羅民遮城1653年完成就是今天臺南的赤":"vo_narrator_02","長官派你來的花園就在後面自己找吧":"vo_dutch_guard_02","找齊了快拿回熱蘭遮城給長官吧":"vo_dutch_guard_03","新港社是西拉雅族的村落西拉雅族是住在臺南平原的原住民族":"vo_narrator_03","歡迎你遠方來的孩子你在找荷蘭傳教士嗎他常常來我們的村子可":"vo_siraya_elder_01","你好我是荷蘭來的傳教士在這裡教西拉雅族的孩子讀書寫字":"vo_dutch_missionary_01","西拉雅語本來沒有文字所以我們用羅馬字母把西拉雅語拼寫出來":"vo_dutch_missionary_02","考考你西拉雅語的神要怎麼拼":"vo_dutch_missionary_03","ALIDAlid答對了西拉雅族祭拜的阿立祖就是從這個字來":"vo_dutch_missionary_04","這本用新港文寫的聖經送給你聽說北邊的雞籠住著西班牙人他們":"vo_dutch_missionary_05","快去找我們的軍艦它停在臺灣本島最東邊的海角直接在地圖上點":"vo_spanish_missionary_01","1626年西班牙人從菲律賓北上占領了北臺灣在雞籠的社寮島":"vo_narrator_04","Hola你好孩子歡迎來到我們的教堂":"vo_spanish_missionary_02","神父您好我從南邊的荷蘭人那裡來的":"vo_kid_02","荷蘭人糟糕他們一直想把我們趕走":"vo_spanish_missionary_03","我們的軍艦就停在Santiago海角拜託你去通知船長荷蘭":"vo_spanish_missionary_04","回到地圖自己點出三貂角的位置提示臺灣本島最東邊的尖角":"vo_narrator_05","你是誰怎麼找到我們的軍艦的":"vo_spanish_captain_01","船長傳教士要我告訴你荷蘭人可能要打過來了":"vo_kid_03","什麼全體船員立刻回雞籠":"vo_spanish_captain_02","1642年荷蘭人派出艦隊北上攻打雞籠經過激烈的戰鬥西班牙":"vo_narrator_06","時光飛逝來到1661年一位叫鄭成功的將軍帶著好多艘大船從":"vo_narrator_07","鄭成功要來打荷蘭人了我要趕快回臺南的鹿耳門":"vo_kid_04","小朋友我是鄭成功我要把荷蘭人趕出臺灣可是熱蘭遮城的大砲對":"vo_koxinga_01","大人我畫了一張水道圖北邊的鹿耳門水道又淺又彎荷蘭人沒什麼":"vo_hebin_01","好就請你來帶路千萬別讓船撞上沙洲":"vo_koxinga_02","1661年4月鄭成功的船隊趁著漲潮通過鹿耳門進入臺江內海":"vo_narrator_08","接著鄭成功包圍熱蘭遮城九個月1662年初荷蘭長官揆一投降":"vo_narrator_09","謝謝你接下來我們要讓士兵在臺灣種田才能養活大家到屯墾營盤":"vo_koxinga_03","我們有好幾萬名士兵要吃很多米所以我讓士兵平時種田打仗時上":"vo_koxinga_04","我們各營各鎮的部隊分到不同的地方開墾那個地方就用部隊的名":"vo_ming_soldier_01","鄭成功在1662年過世了他的兒子鄭經繼續治理臺灣有一位大":"vo_koxinga_05","我是陳永華我認為要讓臺灣越來越好一定要辦教育讓孩子們讀書":"vo_chen_yonghua_01","所以我們從1665年開始蓋孔廟紀念孔子也在這裡辦學校可是":"vo_chen_yonghua_02","聽說你走過了好多地方答對我的問題就送你建材幫我把孔廟蓋起":"vo_chen_yonghua_03","孔廟蓋好了1666年落成大家叫它全臺首學臺灣第一所學校":"vo_chen_yonghua_04","突然孔廟裡發出了金色的光芒":"vo_narrator_10","學而時習之不亦說乎":"vo_confucius_01","孩子你從荷蘭西班牙一路走到明鄭時代認識了好多臺灣的歷史":"vo_confucius_02","記住了解過去才能走向未來回到屬於你的時代去吧":"vo_confucius_03","咻睜開眼睛你站在一片沙灘上遠方有一座紅磚城堡港口停著好多":"vo_narrator_11","這裡是大航海時代的臺灣我要怎麼回家啊":"vo_kid_05","任務說明完成所有任務才能回到現代越快完成分數越高每個地點":"vo_narrator_12"};
+const VO = {
+  el: null,
+  key(t){ return [...String(t).replace(/<[^>]+>/g, '')].filter(c => /[\p{L}\p{N}]/u.test(c)).join('').slice(0, 28); },
+  say(html){ this.stop(); const f = VOMAP[this.key(html)]; if (!f || !soundOn) return;
+    const a = new Audio('assets/voice/' + f + '.mp3'); a.volume = Math.min(1, SETV.voice); if (!SETV.voice) return; this.el = a;
+    const m = typeof Music !== 'undefined' && Music.el; if (m){ this.mv = m.volume; m.volume = Math.min(m.volume, .25); this.m = m; }
+    a.onended = () => this.unduck(); a.play().catch(() => this.unduck()); },
+  unduck(){ if (this.m){ try { this.m.volume = this.mv; } catch(_){} this.m = null; } },
+  stop(){ if (this.el){ try { this.el.pause(); } catch(_){} this.el = null; } this.unduck(); }
+};
 function say(who, html){
   return new Promise(res => {
-    setDlg(who, html, true);
+    setDlg(who, html, true); VO.say(html);
     const btn=$('#nextBtn');
     let done=false;
-    const fin=()=>{ if(done) return; done=true; btn.onclick=null; document.removeEventListener('keydown', kd); sfx('page'); res(); };
+    const fin=()=>{ if(done) return; done=true; VO.stop(); btn.onclick=null; document.removeEventListener('keydown', kd); sfx('page'); res(); };
     const kd=e=>{ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); fin(); } };
     setTimeout(()=>{ if(!done){ btn.onclick=fin; document.addEventListener('keydown', kd); } }, 180);
   });
@@ -2366,11 +2476,11 @@ function tryIntroVideo(){
   return new Promise(res => {
     const v = $('#introVideo'); let done = false;
     const fin = ok => { if (done) return; done = true; clearTimeout(t); res(ok); };
-    const t = setTimeout(() => fin(false), 2500);
+    const t = setTimeout(() => fin(false), 12000);   // 網路慢時多等一下
     v.onerror = () => fin(false);
     v.oncanplay = () => { clearTimeout(t); v.style.display = 'block'; v.play().then(() => {}).catch(() => fin(false));
       v.onended = () => fin(true); };
-    v.src = ASSET.video + 'op.mp4'; v.load();
+    if (!v.getAttribute('src')){ v.src = ASSET.video + 'op.mp4'; v.load(); } else if (v.readyState >= 3) v.oncanplay(); else if (v.networkState === 3) fin(false);
   });
 }
 function introTitleScene(){
@@ -2551,7 +2661,26 @@ let timerInt;
 function preloadAssets(){
   Object.values(C).forEach(c => { const i = new Image(); i.src = ASSET.ch + c.id + '.png'; });
 }
+const TEACH = () => Account.isTeacher() || Account.isAdmin();   // 教師全解鎖模式
+function teacherPick(){
+  const rows = STAGES.slice(0, 8).map((st, i) => `<button class="opt tPick" data-i="${i}"><b>第 ${i + 1} 關</b>　${esc(st.t)}</button>`).join('');
+  gateModal('🔑 教師全解鎖：選擇章節', `<p>老師帳號可以直接跳到任何一關（前面關卡的物品會自動補齊）。學生帳號仍然要從頭玩。</p><div class="tPickList">${rows}</div>`, [['關閉', gateClose, 'alt']]);
+  document.querySelectorAll('.tPick').forEach(b => b.onclick = () => { gateClose(); teacherJump(+b.dataset.i); });
+}
+function teacherJump(i){
+  if (i === 0){ startGame.picked = true; startGame(); return; }
+  preloadAssets(); S.name = esc(myNick() || Account.short());
+  show('game'); buildMap();
+  if (i >= 2){ ['cattle','pea','waxapple','mango'].forEach(x => { if (!S.bag.includes(x)) S.bag.push(x); }); S.f.garden = true; }
+  if (i >= 3){ if (!S.bag.includes('bible')) S.bag.push('bible'); S.f.alid = true; }
+  if (i >= 5) S.revealed.add('santiago');
+  updateAll(); S.t0 = performance.now(); clearInterval(timerInt);
+  timerInt = setInterval(()=>{ $('#hTime').textContent = fmt(elapsed()); }, 250);
+  setStage(i); toast(`🔑 教師模式：直接進入第 ${i + 1} 關「${STAGES[i].t}」`, 3200);
+}
 async function startGame(){
+  if (TEACH() && !startGame.picked){ teacherPick(); return; }
+  startGame.picked = false;
   preloadAssets();
   S.name = esc(myNick() || Account.short());
   show('game'); buildMap(); updateAll();
@@ -2858,7 +2987,7 @@ async function openBoard(){
 function renderBoard2(){
   if (!LB.loaded) return;
   document.querySelectorAll('.lbTab').forEach(t => t.classList.toggle('on', t.dataset.t === LB.tab));
-  $('#lbTitle').textContent = LB.tab === 'rich' ? '👑 福爾摩沙富翁排行榜' : '🏆 航海爭霸賽排行榜';
+  $('#lbTitle').innerHTML = LB.tab === 'rich' ? '<img class="lbTI" src="assets/ui/rich_crown.png" alt="">福爾摩沙富翁排行榜' : '<img class="lbTI" src="assets/reward/trophy_gold.png" alt="">航海爭霸賽排行榜';
   document.querySelectorAll('.lbPer').forEach(t => t.classList.toggle('on', t.dataset.p === LB.per));
   $('#lbMineL').style.display = (LB.tab === 'me' || LB.tab === 'rich') && Account.cls() ? '' : 'none';
   document.querySelectorAll('.lbPer').forEach(t => t.style.display = LB.tab === 'rich' ? 'none' : '');
@@ -2871,7 +3000,7 @@ function renderBoard2(){
     let list = pool.filter(r => r[key] > 0);
     if ($('#lbMine').checked && Account.cls()) list = list.filter(r => r.cls === Account.cls());
     list.sort((a,b) => b[key] - a[key]);
-    list.forEach((r,i) => { const rk = i + 1, medal = rkMark(i, ['🥇','🥈','🥉'][i] || rk), ro = r[charKey] ? roleOf(r[charKey]) : null;
+    list.forEach((r,i) => { const rk = i + 1, medal = rkMark(i, ['🥇','🥈','🥉'][i] || `<b class="rkN">${rk}</b>`), ro = r[charKey] ? roleOf(r[charKey]) : null;
       if (r.id === me) meLine = `你目前第 ${rk} 名（共 ${list.length} 人）`;
       if (i < 100 || r.id === me) html += `<div class="lbRow ${r.id === me ? 'me' : ''} ${i<3 ? 'g'+rk : ''}"><span class="rk">${medal}</span><span class="av">${ro ? rolePic(ro) : ''}</span><span class="nm">${esc(r.name || (r.cls + '-' + r.seat))}${r.nick ? `<i class="lbNick">「${esc(r.nick)}」</i>` : ''}<small>${esc(r.cls)} 班 ${esc(r.seat)} 號${ro ? '・' + ro.n : ''}</small></span><span class="sc">${r[key].toLocaleString()}<small>浬</small></span></div>`; });
     if (!list.length) html = '<div class="lbEmpty">還沒有人上榜，快去挑戰當第一名！</div>';
@@ -2880,7 +3009,7 @@ function renderBoard2(){
     let list = pool.filter(r => r.worth > 0);
     if ($('#lbMine').checked && Account.cls()) list = list.filter(r => r.cls === Account.cls());
     list.sort((a,b) => b.worth - a.worth);
-    list.forEach((r,i) => { const rk = i + 1, medal = rkMark(i, ['👑','🥈','🥉'][i] || rk);
+    list.forEach((r,i) => { const rk = i + 1, medal = rkMark(i, ['👑','🥈','🥉'][i] || `<b class="rkN">${rk}</b>`);
       if (r.id === me) meLine = `你目前是第 ${rk} 名富翁（共 ${list.length} 位小商人）`;
       if (i < 100 || r.id === me) html += `<div class="lbRow ${r.id === me ? 'me' : ''} ${i<3 ? 'g'+rk : ''}"><span class="rk">${medal}</span><span class="av">${tshipPic(Math.min(3, r.tship))}</span><span class="nm">${esc(r.name || (r.cls + '-' + r.seat))}${r.nick ? `<i class="lbNick">「${esc(r.nick)}」</i>` : ''}<small>${r.shop ? `🏪 ${esc(r.shop)}・` : ''}${esc(r.cls)} 班 ${esc(r.seat)} 號・${TSHIPS[Math.min(3, r.tship)].n}・商鋪 ${r.tshops} 間・遊戲第 ${r.tday} 天</small></span><span class="sc">${r.worth.toLocaleString()}<small>兩（身價）</small></span></div>`; });
     if (!list.length) html = '<div class="lbEmpty">還沒有小商人上榜，快去「福爾摩沙小商人」做生意吧！</div>';
@@ -2892,13 +3021,13 @@ function renderBoard2(){
     const top = cls[0] ? cls[0].avg || 1 : 1;
     cls.forEach((c,i) => { const mine = c.c === Account.cls();
       if (mine) meLine = `你的班級目前第 ${i+1} 名。全班每個人的成績都算數，邀同學一起來挑戰！`;
-      html += `<div class="lbRow cls ${mine ? 'me' : ''} ${i<3 ? 'g'+(i+1) : ''}"><span class="rk">${rkMark(i, ['🥇','🥈','🥉'][i] || i+1)}</span><span class="nm">${esc(c.c)} 班<small>參加 ${c.p}／${c.n} 人（${Math.round(c.p / c.n * 100)}%）</small><span class="lbBar"><i style="width:${Math.round(c.avg / top * 100)}%"></i></span></span><span class="sc">${c.avg.toLocaleString()}<small>全班平均（浬）</small></span></div>`; });
+      html += `<div class="lbRow cls ${mine ? 'me' : ''} ${i<3 ? 'g'+(i+1) : ''}"><span class="rk">${rkMark(i, ['🥇','🥈','🥉'][i] || `<b class="rkN">${i+1}</b>`)}</span><span class="nm">${esc(c.c)} 班<small>參加 ${c.p}／${c.n} 人（${Math.round(c.p / c.n * 100)}%）</small><span class="lbBar"><i style="width:${Math.round(c.avg / top * 100)}%"></i></span></span><span class="sc">${c.avg.toLocaleString()}<small>全班平均（浬）</small></span></div>`; });
     if (!cls.length) html = '<div class="lbEmpty">沒有班級資料</div>';
     $('#lbNote').textContent += '　班級分數＝全班所有人成績的平均（沒參加的算 0），所以每個人都重要！';
   } else {
     const st = ROLES.map(ro => { const m = pool.filter(r => r[key] > 0 && r[charKey] === ro.id); return {ro, n:m.length, avg: m.length ? Math.round(m.reduce((s,r) => s + r[key], 0) / m.length) : 0, top: m.reduce((s,r) => Math.max(s, r[key]), 0)}; }).sort((a,b) => b.avg - a.avg);
     const top = st[0] ? st[0].avg || 1 : 1;
-    st.forEach((x,i) => { html += `<div class="lbRow ${i<3 && x.n ? 'g'+(i+1) : ''}"><span class="rk">${x.n ? rkMark(i, ['🥇','🥈','🥉'][i] || i+1) : '—'}</span><span class="av">${rolePic(x.ro)}</span><span class="nm">${x.ro.n}<small>${x.n} 人使用・最高 ${x.top.toLocaleString()} 浬</small><span class="lbBar"><i style="width:${Math.round(x.avg / top * 100)}%"></i></span></span><span class="sc">${x.avg.toLocaleString()}<small>平均（浬）</small></span></div>`; });
+    st.forEach((x,i) => { html += `<div class="lbRow ${i<3 && x.n ? 'g'+(i+1) : ''}"><span class="rk">${x.n ? rkMark(i, ['🥇','🥈','🥉'][i] || `<b class="rkN">${i+1}</b>`) : '—'}</span><span class="av">${rolePic(x.ro)}</span><span class="nm">${x.ro.n}<small>${x.n} 人使用・最高 ${x.top.toLocaleString()} 浬</small><span class="lbBar"><i style="width:${Math.round(x.avg / top * 100)}%"></i></span></span><span class="sc">${x.avg.toLocaleString()}<small>平均（浬）</small></span></div>`; });
     meLine = '哪個角色最強？看看大家的選擇！';
   }
   $('#lbList').innerHTML = html; $('#lbMe').textContent = meLine;
@@ -3293,17 +3422,20 @@ function tbuy(st, g, n){
   const pr = tbuyPrice(st, g); if (!pr) return 0;
   const cap = TSHIPS[st.ship].cap - tcargoN(st);
   n = Math.min(n, cap, Math.floor(st.cash / pr)); if (n <= 0) return 0;
-  st.cash = tcash(st.cash - n * pr); st.cargo[g] = (st.cargo[g] || 0) + n; tmktAdd(st.port, g, n); return n;
+  st.cash = tcash(st.cash - n * pr); st.cargo[g] = (st.cargo[g] || 0) + n; st.cost = st.cost || {}; st.cost[g] = (st.cost[g] || 0) + n * pr; tmktAdd(st.port, g, n); return n;
 }
 function tsell(st, g, n){
   n = Math.min(n, st.cargo[g] || 0); if (n <= 0) return 0;
-  const pr = tsellPrice(st, g); st.cash = tcash(st.cash + n * pr); st.cargo[g] -= n; if (!st.cargo[g]) delete st.cargo[g];
+  const pr = tsellPrice(st, g), avg = tavgCost(st, g); st.cash = tcash(st.cash + n * pr);
+  if (st.cost && st.cost[g] != null){ st.cost[g] = Math.max(0, st.cost[g] - avg * n); } st.cargo[g] -= n; if (!st.cargo[g]){ delete st.cargo[g]; if (st.cost) delete st.cost[g]; }
+  st.lastSell = avg != null ? {g, n, gain: Math.round((pr - avg) * n * 10) / 10} : null;
   st.profit = tcash(st.profit + n * (pr - TGOODS[g].v)); tmktAdd(st.port, g, -n); return tcash(n * pr);
 }
+function tavgCost(st, g){ const n = st.cargo[g] || 0; return n && st.cost && st.cost[g] != null ? st.cost[g] / n : null; }   // 平均進價（舊存檔沒有紀錄就是 null）
 function tnew(home){ return {v:2, cash:500, home, port:home, day:1, ship:0, cargo:{}, shops:{}, voyages:0, profit:0, log:[], started:Date.now()}; }
 function tmigrate(old, home, lot){   // v2 的存檔：保留財產，舊商鋪換成同港口的偏僻地段
   const st = tnew(home);
-  ['cash','day','ship','cargo','voyages','profit','ex'].forEach(k => { if (old[k] != null) st[k] = old[k]; });
+  ['cash','day','ship','cargo','cost','voyages','profit','ex'].forEach(k => { if (old[k] != null) st[k] = old[k]; });
   Object.keys(st.cargo).forEach(g => { if (!TGOODS[g]) delete st.cargo[g]; });
   Object.entries(old.shops || {}).forEach(([p, x]) => { if (TPORTS[p] && p !== home){ const L = TREGION[p]; const l = L ? L.lots.slice().sort((a, b) => a.star - b.star)[0] : null; st.shops[p] = {lv:x.lv, lot:l ? l.id : 'x', moved:1}; } });
   st.shops[home] = {lv: Math.max(1, (old.shops && old.shops[home] && old.shops[home].lv) || 1), lot, home:1};
@@ -3329,7 +3461,7 @@ function tvoyage(st, dest, rng = Math.random){
   return {days, wage, income, ev, pend};
 }
 function tapply(st, p){   // 答錯時才扣：颱風損失貨物、海盜搶走銀兩
-  if (p.k === 'storm'){ let lost = 0; Object.keys(st.cargo).forEach(g => { const l = Math.floor(st.cargo[g] * p.loss); st.cargo[g] -= l; lost += l; if (!st.cargo[g]) delete st.cargo[g]; }); return `🌀 颱風打壞了 ${lost} 件貨物。`; }
+  if (p.k === 'storm'){ let lost = 0; Object.keys(st.cargo).forEach(g => { const a = tavgCost(st, g), l = Math.floor(st.cargo[g] * p.loss); st.cargo[g] -= l; lost += l; if (a != null && st.cost) st.cost[g] = a * st.cargo[g]; if (!st.cargo[g]){ delete st.cargo[g]; if (st.cost) delete st.cost[g]; } }); return `🌀 颱風打壞了 ${lost} 件貨物。`; }
   if (p.k === 'pirate'){ const l = Math.min(st.cash, p.amt); st.cash -= l; return `🏴‍☠️ 海盜搶走了 ${l.toLocaleString()} 兩銀子。`; }
   return '';
 }
@@ -3495,6 +3627,10 @@ const starSvg = n => [0,1,2,3,4].map(i => `<image href="assets/ui/star_${i < n ?
 /* 畫出紙雕區域地圖。opts.pick(lot)：可以選的地段；opts.mark：{lotId:'own'|'other'} */
 /* 生圖的紙雕區域地圖（assets/region/region_<據點>.jpg）：地段對準圖上的空地；沒有圖時用程式畫的地圖 */
 const TREGION_IMG = {
+  amoy:{lots:{wharf:[270,338], street:[500,272], edge:[672,172]}, labs:[[70,120,'鷺江'],[380,30,'中左所城']]},
+  nagasaki:{lots:{wharf:[305,370], street:[555,270], edge:[700,182]}, labs:[[235,178,'長崎港'],[140,255,'出島'],[470,60,'長崎町']]},
+  manila:{lots:{wharf:[268,335], street:[500,270], edge:[672,170]}, labs:[[70,120,'馬尼拉灣'],[380,30,'王城'],[520,440,'八連市場']]},
+  batavia:{lots:{wharf:[325,390], street:[485,265], edge:[710,135]}, labs:[[70,300,'巴達維亞港'],[385,45,'巴達維亞城'],[640,230,'運河']]},
   tayouan:{lots:{street:[232,365], castle:[270,237], chikan:[688,128], ferry:[548,262], sandbar:[205,88], luermen:[330,38]},
            labs:[[140,150,'熱蘭遮城'],[612,105,'普羅民遮城'],[400,300,'臺江內海'],[65,290,'臺灣海峽'],[690,220,'甘蔗田']]},
   kelang:{lots:{wharf:[268,128], fort:[150,128], village:[490,290], beach:[655,278], sulfur:[100,350]},
@@ -3513,7 +3649,7 @@ const TREGION_IMG = {
           labs:[[515,68,'媽祖宮'],[90,440,'黑水溝'],[720,230,'臺灣海峽']]}
 };
 const REGION_OK = {};
-TBASE_IDS.forEach(p => { const im = new Image(); im.onload = () => REGION_OK[p] = true; im.onerror = () => REGION_OK[p] = false; im.src = `assets/region/region_${p}.jpg`; });
+TPORT_IDS.forEach(p => { const im = new Image(); im.onload = () => REGION_OK[p] = true; im.onerror = () => REGION_OK[p] = false; im.src = `assets/region/region_${p}.jpg`; });
 /* 天氣圖示（assets/ui/weather.png 六格：晴、雨、霧、乾旱、寒流、颱風；沒有圖時用表情符號） */
 const TWX_ORDER = ['sun','rain','fog','dry','cold','storm'];
 let WX_IMG = null; { const im = new Image(); im.onload = () => WX_IMG = true; im.onerror = () => WX_IMG = false; im.src = 'assets/ui/weather.png'; }
@@ -3556,6 +3692,8 @@ const RGLIFE = {
     road:[[[200,100],[280,150],[330,230],[300,300]],[[420,90],[440,170],[470,200]]]}
 };
 /* ===== 城鎮地圖的生命感：畫面 ===== */
+['lb_me:uilb','lb_rank:uilbr','lb_empty:uilbe'].forEach(x => { const [f, c] = x.split(':'), im = new Image(); im.onload = () => document.documentElement.classList.add(c); im.src = 'assets/ui/' + f + '.png'; });   // 排行榜新圖：有圖才換
+{ const im = new Image(); im.onload = () => document.documentElement.classList.add('uivoy'); im.src = 'assets/trade/voyage_bg.jpg'; }   // 航行背景插畫（有圖才用）
 const TOWNSPR = {}; ['walk_merchant','walk_siraya','walk_porter','walk_soldier','ox_cart','deer'].forEach(n => { const im = new Image(); im.onload = () => TOWNSPR[n] = im; im.src = 'assets/town/' + n + '.png'; });
 function rgLifeLayer(p){
   const L = RGLIFE[p]; if (!L) return '';
@@ -3586,7 +3724,8 @@ function rgPuff(fx, x, y, kind){
 function rgLifeStart(svg){
   const lay = svg && svg.querySelector('.rgLife'); if (!lay || lay.dataset.on) return; lay.dataset.on = '1';
   const p = lay.dataset.p, L = RGLIFE[p], fx = lay.querySelector('.rgFx'), NS = 'http://www.w3.org/2000/svg';
-  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = document.createElementNS(NS, 'g'); top.setAttribute('class', 'rgTop'); top.setAttribute('pointer-events', 'none'); svg.appendChild(top); const pin = svg.querySelector('.rgPin'); if (pin) svg.appendChild(pin);
+  const calm = false;   // 不管系統是否關閉動畫效果，地圖都照常動
   // 點一下：搖晃＋粒子＋說明
   lay.querySelectorAll('.hsHit').forEach(r => r.addEventListener('click', e => {
     if (typeof ZOOMDRAG !== 'undefined' && ZOOMDRAG) return;
@@ -3594,7 +3733,7 @@ function rgLifeStart(svg){
     g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); setTimeout(() => g.classList.remove('hit'), 800);
     try { sfx({boat:'sail', animal:'open', people:'coin', cart:'open', tree:'page'}[k] || 'click'); } catch(_){}
     rgPuff(fx, x + w / 2, k === 'tree' ? y + h * .3 : y + h * .9, k);
-    if (cap) rgBubble(fx, x + w / 2, y < 90 ? y + h + 40 : y - 4, cap, 'info', 3400);
+    if (cap) rgBubble(svg.querySelector('.rgTop') || fx, x + w / 2, y < 90 ? y + h + 40 : y - 4, cap, 'info', 3400);
     e.stopPropagation();
   }));
   if (calm) return;
@@ -3610,7 +3749,7 @@ function rgLifeStart(svg){
     const dt = Math.min(.1, (now - last) / 1000); last = now;
     gulls.forEach(o => { o.x += o.v * dt; o.ph += dt * 7; if (o.x > 860){ o.x = -40 - Math.random() * 200; o.y = 30 + Math.random() * 160; }
       o.g.setAttribute('transform', `translate(${o.x.toFixed(1)},${(o.y + Math.sin(o.ph * .25) * 6).toFixed(1)}) scale(1,${(0.55 + Math.abs(Math.sin(o.ph)) * .7).toFixed(2)})`); });
-    if ((tHawk -= dt) <= 0 && L.hawk.length){ const [x, y, ls] = L.hawk[Math.random() * L.hawk.length | 0]; rgBubble(fx, x, y, ls[Math.random() * ls.length | 0], 'hawk', 2300); tHawk = 2.2 + Math.random() * 2; }
+    if ((tHawk -= dt) <= 0 && L.hawk.length){ const [x, y, ls] = L.hawk[Math.random() * L.hawk.length | 0]; rgBubble(svg.querySelector('.rgTop') || fx, x, y, ls[Math.random() * ls.length | 0], 'hawk', 2300); tHawk = 2.2 + Math.random() * 2; }
     if ((tSpark -= dt) <= 0 && water.length){ const [x, y] = water[Math.random() * water.length | 0]; const st = document.createElementNS(NS, 'path'); st.setAttribute('d', `M${x},${y - 5} L${x + 1.4},${y - 1.4} L${x + 5},${y} L${x + 1.4},${y + 1.4} L${x},${y + 5} L${x - 1.4},${y + 1.4} L${x - 5},${y} L${x - 1.4},${y - 1.4}Z`); st.setAttribute('class', 'rgSpark'); fx.appendChild(st); setTimeout(() => st.remove(), 1600); tSpark = .18; }
     if ((tSmoke -= dt) <= 0 && L.smoke.length){ L.smoke.forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x + (Math.random() - .5) * 6); c.setAttribute('cy', y); c.setAttribute('r', 5); c.setAttribute('class', 'rgSmoke'); fx.appendChild(c); setTimeout(() => c.remove(), 3000); }); tSmoke = .7; }
     // 路人（有 assets/town/ 人物圖才出現）
@@ -3645,6 +3784,12 @@ const RGPLOTS = {kelang:[[222,277],[655,280],[489,291],[248,330],[362,338],[525,
     plots.forEach((q, j) => { if (uP.has(j)) return; const id = 'plot' + (++n); R.lots.push({id, n: '新墾地' + '一二三四五六'[n - 1], now: '還沒有人開墾的空地', star: n % 2 ? 1 : 2, x: q[0], y: q[1]}); IM.lots[id] = q; });
   }
 })();
+Object.assign(RGLIFE, {   // 海外港口的生命感
+  amoy:{hs:[['boat',20,150,125,120,'中國的戎克船：用竹蓆做帆，從廈門載生絲、瓷器出海。'],['boat',132,40,64,62,'小戎克船。'],['boat',48,368,66,72,'出海捕魚的船。'],['bld',190,20,350,220,'中左所城：明朝在廈門蓋的海防城，鄭成功曾以這裡當基地。']], hawk:[[430,330,['生絲便宜賣！','上好的青花瓷！']],[200,300,['卸貨卸貨！','小心扛好！']]], smoke:[], road:[[[300,330],[450,300],[560,250],[700,180]]]},
+  nagasaki:{hs:[['boat',45,105,110,98,'荷蘭商船：日本鎖國後，只有荷蘭人可以在出島做生意。'],['boat',255,150,80,55,'日本的小船。'],['bld',30,235,220,150,'出島：日本為了管住荷蘭商人蓋的扇形人工島。'],['bld',430,40,130,95,'神社和鳥居：日本人祭拜神明的地方。']], hawk:[[430,320,['買鹿皮喔！','日本銀換生絲！']],[290,300,['砂糖、鹿皮到貨！']]], smoke:[], road:[[[320,350],[450,300],[560,260],[700,180]]]},
+  manila:{hs:[['boat',20,225,140,125,'西班牙大帆船：從墨西哥載美洲白銀，橫渡太平洋到馬尼拉。'],['boat',130,40,64,62,'中國的戎克船。'],['bld',190,20,350,220,'王城（Intramuros）：西班牙人蓋的石頭城牆和教堂。']], hawk:[[440,330,['芒果香蕉！','白銀換絲綢！']],[210,300,['新鮮的魚！']]], smoke:[], road:[[[300,330],[450,300],[560,250],[700,180]]]},
+  batavia:{hs:[['boat',55,40,110,65,'荷蘭東印度公司的船。'],['boat',0,160,125,105,'荷蘭大帆船：亞洲總部就在巴達維亞。'],['boat',75,330,130,95,'正在裝香料的商船。'],['bld',265,50,240,180,'巴達維亞城堡：荷蘭東印度公司在亞洲的總部。']], hawk:[[470,330,['胡椒、丁香！','肉豆蔻便宜賣！']],[290,300,['香料上船囉！']]], smoke:[], road:[[[330,380],[420,320],[500,260],[640,190]]]}
+});
 let LOTIMG = false; { const im = new Image(); im.onload = () => LOTIMG = true; im.src = 'assets/trade/lot_3.png'; }   // 地段房子圖（紙雕風）
 let LOCKIMG = false; { const im = new Image(); im.onload = () => LOCKIMG = true; im.src = 'assets/trade/lot_lock.png'; }
 function regionSVG(p, opts = {}){
@@ -3663,8 +3808,8 @@ function regionSVG(p, opts = {}){
       ${can ? '' : (LOCKIMG ? `<image href="assets/trade/lot_lock.png" x="10" y="-40" width="30" height="30"/>` : `<g transform="translate(24,-26)"><circle r="14" fill="#fff6dc" stroke="#5e3c1a" stroke-width="2.5"/><path d="M-5,-1 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#5e3c1a" stroke-width="2.5"/><rect x="-7" y="-1" width="14" height="10" rx="2" fill="#c08a3a" stroke="#5e3c1a" stroke-width="2"/></g>`)}
       ${own ? `<path d="M14,-20 L14,-52" stroke="#5e3c1a" stroke-width="3"/><path d="M14,-52 L44,-44 L14,-36Z" fill="#c0392b" stroke="#5e3c1a" stroke-width="2"/>` : ''}
       </g>`; }).join('');
-  const lotLabs = R.lots.map(l => { const [x, y] = pos(l), can = opts.can ? opts.can(l) : true;
-    return `<g class="rgLotL ${can ? '' : 'no'}" transform="translate(${x},${y})${IM ? ' scale(.86)' : ''}" pointer-events="none"><text y="40" class="rgLotN">${esc(l.n)}</text>${STARIMG ? starSvg(l.star) : `<text y="58" class="rgStar">${starStr(l.star)}</text>`}</g>`; }).join('');
+  const lotLabs = R.lots.map(l => { const [x, y] = pos(l), can = opts.can ? opts.can(l) : true, own = opts.mark && opts.mark[l.id] === 'own';
+    return (own ? `<g class="ownPin" transform="translate(${x},${y - (IM ? 50 : 56)})" pointer-events="none"><g class="ownBob"><circle r="30" class="ownRing"/><path d="M-46,-30 h92 a8,8 0 0 1 8,8 v18 a8,8 0 0 1 -8,8 h-38 l-8,10 l-8,-10 h-38 a8,8 0 0 1 -8,-8 v-18 a8,8 0 0 1 8,-8z" fill="#c0392b" stroke="#fff3cf" stroke-width="3"/><text y="-9" class="ownT">★ 我的店</text></g></g>` : '') + `<g class="rgLotL ${can ? '' : 'no'}" transform="translate(${x},${y})${IM ? ' scale(.86)' : ''}" pointer-events="none"><text y="40" class="rgLotN">${esc(l.n)}</text>${STARIMG ? starSvg(l.star) : `<text y="58" class="rgStar">${starStr(l.star)}</text>`}</g>`; }).join('');
   return `<svg class="rgMap" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet">
     <defs><filter id="ppShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="4" dy="9" stdDeviation="5" flood-color="#2b1a0c" flood-opacity=".45"/></filter><filter id="ppSoft"><feGaussianBlur stdDeviation="1.2"/></filter>
       <pattern id="ppWave" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0,12 Q15,2 30,12 T60,12" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/></pattern>
@@ -3681,24 +3826,25 @@ function regionSVG(p, opts = {}){
       ${R.labels.map(l => l.t ? `<text class="rgLab" x="${l.x}" y="${l.y}">${esc(l.t)}</text>` : '').join('')}</g>
     <g class="lyr" data-d="14">${lots}${lotLabs}</g>
     <rect x="-400" y="-400" width="1600" height="1280" fill="#fff" filter="url(#ppGrain)" pointer-events="none"/>`}
-    <g transform="translate(14,14)"><rect width="150" height="44" rx="10" fill="rgba(255,250,235,.92)" stroke="#5e3c1a" stroke-width="2"/>${WX_IMG ? `${wxSvg(wk, 8, 6, 32)}<text x="48" y="29" class="rgWx">${W.n}</text>` : `<text x="12" y="29" class="rgWx">${W.e} ${W.n}</text>`}</g>
+    <g class="rgPin" transform="translate(14,14)"><rect width="150" height="44" rx="10" fill="rgba(255,250,235,.92)" stroke="#5e3c1a" stroke-width="2"/>${WX_IMG ? `${wxSvg(wk, 8, 6, 32)}<text x="48" y="29" class="rgWx">${W.n}</text>` : `<text x="12" y="29" class="rgWx">${W.e} ${W.n}</text>`}</g>
   </svg>`;
 }
 
 /* 區域地圖、臺灣大地圖：放大縮小、拖曳（滑鼠滾輪、雙指縮放、按鈕） */
 let ZOOMDRAG = false;
-function zoomable(box, W, H, max = 4){
+function zoomable(box, W, H, max = 4, cover = false){
   // 視窗比例＝畫面框的比例：縮小時整張地圖放得下（旁邊補海），放大時填滿整個畫面
   const svg = box.querySelector('svg'); if (!svg) return;
   svg.setAttribute('preserveAspectRatio', 'none');
   const z = {x:0, y:0, w:W, h:H, A:W / H}, P = new Map(); let last = null, pinch = null, downAt = null;
-  const fitW = () => z.A > W / H ? H * z.A : W;   // 看得到整張地圖的寬度
+  const fitW = () => cover ? (z.A > W / H ? W : H * z.A) : (z.A > W / H ? H * z.A : W);   // cover：地圖填滿畫面框（多出來的部分拖曳就看得到）
   const apply = () => {
     const fw = fitW(); z.w = Math.min(fw, Math.max(fw / max, z.w)); z.h = z.w / z.A;
     z.x = z.w >= W ? (W - z.w) / 2 : Math.min(W - z.w, Math.max(0, z.x));
     z.y = z.h >= H ? (H - z.h) / 2 : Math.min(H - z.h, Math.max(0, z.y));
     svg.setAttribute('viewBox', `${z.x.toFixed(1)} ${z.y.toFixed(1)} ${z.w.toFixed(1)} ${z.h.toFixed(1)}`);
     box.classList.toggle('zoomed', z.w < fw - .5);
+    { const q = z.w / W; svg.querySelectorAll('.rgPin').forEach(g => g.setAttribute('transform', `translate(${(z.x + 14 * q).toFixed(1)},${(z.y + 14 * q).toFixed(1)}) scale(${(q * .72).toFixed(3)})`)); }   // 天氣牌固定在畫面左上角
     const k = Math.sqrt(z.w / fw);   // 放大時圖示只長大一些，不會擋住地圖
     if (Math.abs(k - (z.k || 1)) > .002){ z.k = k; svg.querySelectorAll('[data-zx]').forEach(g => g.setAttribute('transform', `translate(${g.dataset.zx},${g.dataset.zy}) scale(${k.toFixed(3)})`)); }
   };
@@ -3731,6 +3877,7 @@ function zoomable(box, W, H, max = 4){
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   const bar = el('div', 'zBar'); [['＋', '放大', () => zoomAt(1.6, z.x + z.w / 2, z.y + z.h / 2)], ['－', '縮小', () => zoomAt(1 / 1.6, z.x + z.w / 2, z.y + z.h / 2)], ['⤢', '全圖', () => { z.w = fitW(); apply(); }], ['⛶', '全螢幕', () => { const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const f = box.requestFullscreen || box.webkitRequestFullscreen; if (f) f.call(box); } }]]
     .forEach(([t, n, fn]) => { const b = el('button', 'zBtn', t); b.title = n; b.setAttribute('aria-label', n); b.onclick = e => { e.stopPropagation(); fn(); sfx('click'); }; bar.appendChild(b); });
+  box._zoomTo = (x, y, k) => { const fw = fitW(); z.w = Math.min(fw, Math.max(fw / max, fw / (k || 1.8))); z.h = z.w / z.A; z.x = x - z.w / 2; z.y = y - z.h / 2; apply(); };
   box.classList.add('zBox'); box.appendChild(bar);
   measure(false); if (ro) ro.observe(svg); else window.addEventListener('resize', () => measure(true));
   requestAnimationFrame(() => measure(false));
@@ -3738,6 +3885,7 @@ function zoomable(box, W, H, max = 4){
 }
 function regionParallax(box){
   const svg = box.querySelector('.rgMap'); if (!svg) return; rgLifeStart(svg);
+  if (true) return;   // 不要滑鼠視差（畫面不晃動）
   svg.onpointermove = e => { if (ZOOMDRAG || e.buttons) return; const r = svg.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
     svg.querySelectorAll('.lyr').forEach(g => { const d = +g.dataset.d; g.setAttribute('transform', `translate(${(-dx * d).toFixed(1)},${(-dy * d).toFixed(1)})`); }); };
   svg.onpointerleave = () => svg.querySelectorAll('.lyr').forEach(g => g.removeAttribute('transform'));
@@ -3801,7 +3949,7 @@ const REVIEW = [
   ['🗺️ 當時的地名', '<b>大員</b>＝臺南安平、<b>赤崁</b>＝臺南市區、<b>雞籠</b>＝基隆、<b>打狗</b>＝高雄、<b>笨港</b>＝雲林北港、<b>社寮島</b>＝和平島。葡萄牙水手稱讚臺灣是 <b>Ilha Formosa（美麗之島）</b>。臺灣海峽又叫<b>黑水溝</b>。'],
   ['🌏 大航海時代的世界', '帆船靠<b>風力</b>和<b>季風</b>航行，用<b>羅盤</b>判斷方向。<b>西班牙大帆船</b>從美洲運<b>白銀</b>到馬尼拉；<b>荷蘭東印度公司</b>總部在<b>巴達維亞</b>；1639 年日本<b>鎖國</b>，只准荷蘭和中國船到長崎；鄭經時期<b>英國東印度公司</b>在臺灣設商館。']
 ];
-const GUEST_SHOP = ['tayouan','kelang','tamsui','ponkan','takau','pimaba','tolaman','penghu'];   // 單機版：8 個地區全部開放   // 免登入版只開放這兩個地區開商鋪
+const GUEST_SHOP = ['tayouan', 'kelang'];   // 免登入版只開放這兩個地區開商鋪
 function shopOK(p){ return !CONFIG.guest || GUEST_SHOP.includes(p); }
 function vgStage(s = Account.save() || {}){
   if (CONFIG.guest) return s.vg_trade && s.vg_trade.v === 2 ? 5 : 4;   // 免登入版：經商模式直接解鎖
@@ -3919,7 +4067,7 @@ function fdRender(){
     $('#fdInfo').innerHTML = `<h3 class="serif">🏪 選一個地方創立本店</h3><p>${CONFIG.guest ? '歡迎來到大航海時代！' : '恭喜通過檢定！'}你可以在臺灣的 <b>${CONFIG.guest ? GUEST_SHOP.length : 8} 個據點</b>中選一個，當作自己商鋪的「本店」。</p>
       <p>👉 點左邊地圖上的據點，看看那裡的歷史、特產和史前遺址。</p>
       <ul><li>本店所在地的<b>本地特產</b>進貨價 <b>−20%</b>。</li><li>本店<b>店面免費</b>，但只能選 <b>★3 以下</b>的地段；好地段要自己賺錢再去開分店。</li><li>據點選了之後<b>不能改</b>（要改請老師在管理頁重設）。</li></ul>
-      ${CONFIG.guest && GUEST_SHOP.length < 8 ? `<p class="exPrev">🌐 免登入版只開放 <b>${GUEST_SHOP.map(k => TPORTS[k].n).join('、')}</b> 兩個地區開商鋪；其他地方可以航行去交易。</p>` : ''}
+      ${CONFIG.guest ? `<p class="exPrev">🌐 免登入版只開放 <b>${GUEST_SHOP.map(k => TPORTS[k].n).join('、')}</b> 兩個地區開商鋪；其他地方可以航行去交易。</p>` : ''}
       ${old ? '<p class="exPrev">📦 你之前玩過小商人：銀兩、貨物、船都會保留，舊的商鋪會變成分店。</p>' : ''}`;
     return;
   }
@@ -3935,13 +4083,13 @@ function fdRegion(){
   $('#fdInfo').innerHTML = `<h3 class="serif">${P.e} ${P.n}：選本店的地段</h3><p>點地圖上的房子選地段。<b>★ 越多，交通越方便、客人越多</b>；本店只能選 ★3 以下（灰色的是 ★4、★5，之後賺錢再來開分店）。</p>
     <div class="rgLegend"><span><i class="lgCart"></i>牛車路</span><span><i class="lgTrail"></i>挑夫小徑</span><span><i class="lgFerry"></i>渡船</span><span><i class="lgWharf"></i>碼頭</span></div>
     <div class="exBtns"><button class="btn alt" id="fdBackMap">◀ 回臺灣地圖</button></div>`;
-  $('#fdMap').classList.remove('zoomed'); $('#fdMap').innerHTML = `<div class="rgBox">${regionSVG(p, {can: l => l.star <= 3})}</div>`;
-  zoomable($('#fdMap').querySelector('.rgBox'), 800, 480, 3); regionParallax($('#fdMap'));
+  $('#fdMap').classList.remove('zoomed'); $('#fdMap').innerHTML = `<div class="rgBox">${regionSVG(p, {can: l => TEACH() || l.star <= 3})}</div>`;
+  zoomable($('#fdMap').querySelector('.rgBox'), 800, 480, 3, true); regionParallax($('#fdMap'));
   $('#fdBackMap').onclick = fdRender;
   $('#fdMap').querySelectorAll('.rgLot').forEach(g => g.onclick = () => {
     if (ZOOMDRAG) return;
     const l = TREGION[p].lots.find(x => x.id === g.dataset.lot);
-    if (l.star > 3){ toast(`🔒 ${l.n} 是 ${starHtml(l.star)} 的熱門地段，本店不能開在這裡。<small>之後賺了錢，可以來這裡開分店！</small>`, 3200); return; }
+    if (l.star > 3 && !TEACH()){ toast(`🔒 ${l.n} 是 ${starHtml(l.star)} 的熱門地段，本店不能開在這裡。<small>之後賺了錢，可以來這裡開分店！</small>`, 3200); return; }
     sfx('click');
     gateModal(`🏪 在${P.n}創立本店？`, `<div class="trShopNow"><span class="pic huge">🧺</span><div><b>${esc(l.n)}　${starHtml(l.star)}</b><small>${l.now ? esc(l.now) + '<br>' : ''}${TSTAR[l.star].n}・每天收入 ×${TSTAR[l.star].inc}<br>本店店面免費。確定之後<b>不能更改</b>喔！</small></div></div>
       <div class="avNick shopNm">🏪 幫你的商鋪取名字（商號）<input id="fdShopIn" maxlength="10" placeholder="例如：${esc(SHOP_IDEAS[Math.random() * SHOP_IDEAS.length | 0])}" value="${esc(myShopName())}"><small>最多 10 個字，之後還可以改。不填就叫「${esc(myNick() || Account.short())}商行」</small></div>`,
@@ -4099,19 +4247,20 @@ function trRender(soft){
   $('#trPortTip').innerHTML = `<div class="trWx">${wxIco(twxAt(TS.port), 26)} <b>${W.n}</b>　<small>${W.d}</small></div>` + (TS.credit === TS.port ? '<b class="trCredit">🏅 商人信用：買價 95 折、賣價多 5%</b><br>' : '') + '💡 ' + esc(P.tip) + (twar(TS.port, TS.day) ? '　⚔️ 這裡正在打仗，物價很高！' : '');
   const sh = TS.shops[TS.port];
   $('#trShopHere').innerHTML = sh ? `${tshopPic(sh.lv,'shopIco')}<span>${TS.shopName ? `<b class="shopNm">「${esc(TS.shopName)}」</b><button class="nmEdit" id="trRename" title="改店名">✏️</button>` : `<button class="nmEdit" id="trRename">✏️ 幫商鋪取名字</button>`}${sh.home ? '本店' : '分店'}：${TSHOP_NAMES[sh.lv]}（Lv${sh.lv}）<small>${esc(tlotOf(TS.port, sh.lot).n)} ${starStr(tlotOf(TS.port, sh.lot).star)}・每天 +${tshopDaily(TS.port, sh)} 兩</small></span>` : `<span>這裡還沒有你的商鋪<small>點「地圖」或「商鋪」，選地段開分店</small></span>`;
+  if (sh && !$('#trFindHere')){ const b = el('button', 'btn sm findShop', '📍 在地圖上找我的店'); b.id = 'trFindHere'; b.onclick = () => { sfx('click'); trFindShop(TS.port); }; $('#trShopHere').appendChild(b); }
   if ($('#trRename')) $('#trRename').onclick = trRename;
   $('#trMktNote').innerHTML = MKT.ok ? '🟢 全校共用行情（越多人買越貴、越多人賣越便宜）' : (Account.isNas() ? '🟡 全校行情連線中…（需要更新 api.php）' : '⚪ 本機測試：只有自己影響價格');
   $('#trBody').innerHTML = trGoodsOrder(TS.port).map(g => {
-    const G = TGOODS[g], can = tcanBuy(g, TS.port), buy = can ? tbuyPrice(TS, g) : 0, sell = tsellPrice(TS, g), have = TS.cargo[g] || 0;
+    const G = TGOODS[g], can = tcanBuy(g, TS.port), buy = can ? tbuyPrice(TS, g) : 0, sell = tsellPrice(TS, g), have = TS.cargo[g] || 0, avg = tavgCost(TS, g);
     const tags = (tisLocal(g, TS.port) ? '<i class="loc">本地特產</i>' : '') + (TS.port === TS.home && tisLocal(g, TS.port) ? '<i class="cheap">本店 8 折</i>' : '') + (G.months && !tinSeason(g) ? `<i class="off">${G.months.join('、')} 月才有</i>` : '');
     return `<tr class="${can ? '' : 'nobuy'}"><td class="gName">${tgPic(g,'gIco')}<b>${G.n}</b>${tags}</td><td>${trSpark(TS.port, g)}</td>
       <td class="n">${can ? buy : '—'}</td><td><div class="act">${can ? `<button data-b="${g}" data-n="1">買 1</button><button data-b="${g}" data-n="10">買 10</button><button data-b="${g}" data-n="9999">買滿</button>` : '<small class="nob">這裡買不到</small>'}</div></td>
-      <td class="n have">${have || '—'}</td>
-      <td class="n">${sell}</td><td><div class="act"><button data-s="${g}" data-n="1" ${have ? '' : 'disabled'}>賣 1</button><button data-s="${g}" data-n="9999" ${have ? '' : 'disabled'}>全賣</button></div></td></tr>`;
+      <td class="n have">${have || '—'}${have ? (avg != null ? `<small class="cst">進價 ${Math.round(avg * 10) / 10}／個</small>` : '<small class="cst">進價不明</small>') : ''}</td>
+      <td class="n">${sell}${have && avg != null ? `<small class="pl ${sell - avg >= 0 ? 'up' : 'dn'}">${sell - avg >= 0 ? '賺 +' : '賠 '}${Math.round(Math.abs(sell - avg) * 10) / 10}／個</small>` : ''}</td><td><div class="act"><button data-s="${g}" data-n="1" ${have ? '' : 'disabled'}>賣 1</button><button data-s="${g}" data-n="9999" ${have ? '' : 'disabled'}>全賣</button></div></td></tr>`;
   }).join('');
   $('#trBody').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const n = tbuy(TS, b.dataset.b, +b.dataset.n);
     if (!n){ sfx('error'); toast(tcargoN(TS) >= TSHIPS[TS.ship].cap ? '🚢 貨艙滿了！換更大的船可以裝更多。' : '💰 銀子不夠！', 1600); } else { sfx('buy'); trSaveSoon(); } trRender(true); });
-  $('#trBody').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const v = tsell(TS, b.dataset.s, +b.dataset.n); if (v){ sfx('sell'); trSaveSoon(); } trRender(true); });
+  $('#trBody').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const v = tsell(TS, b.dataset.s, +b.dataset.n); if (v){ sfx('sell'); trSaveSoon(); const L = TS.lastSell; if (L) toast(L.gain === 0 ? `⚖️ 賣出 ${L.n} 個${TGOODS[L.g].n}，<b>不賺不賠</b>（賣價等於進價）` : L.gain > 0 ? `💰 賣出 ${L.n} 個${TGOODS[L.g].n}，<b>賺了 ${L.gain} 兩</b>！` : `😣 賣出 ${L.n} 個${TGOODS[L.g].n}，<b>賠了 ${-L.gain} 兩</b>（賣價比進價低）`, 2600); } trRender(true); });
   $('#trDaily').innerHTML = tdaily(TS) ? `商鋪每天收入 ${silver(tdaily(TS))}` : '';
   trMapMain();
 }
@@ -4122,7 +4271,7 @@ function trMapMain(force){
   const key = [TS.port, TS.home, Object.keys(TS.shops || {}).join(','), TBASE_IDS.map(twxAt).join(','), Object.keys(PORTIMG).length, wide].join('|');
   if (!force && key === TRMAPKEY && box.firstChild) return; TRMAPKEY = key;
   box.classList.remove('zoomed'); box.innerHTML = twMapSVG({here:TS.port, home:TS.home, shops:TS.shops, wide});
-  zoomable(box, wide ? 1120 + TWIDE_OX : 440, 700, 4);
+  zoomable(box, wide ? 1120 + TWIDE_OX : 440, 700, 4, wide);
   box.querySelectorAll('.twPin').forEach(g => g.onclick = () => { if (ZOOMDRAG) return; sfx('click'); if (g.dataset.p === TS.port) trMktOpen(); else trRegion(g.dataset.p); });
 }
 window.addEventListener('resize', () => { clearTimeout(trMapMain.rt); trMapMain.rt = setTimeout(() => { const b = $('#trMapMain'); if (b && b.firstChild && b.offsetParent !== null && twWideFits(b) !== !!b.querySelector('.twMap.wide')) trMapMain(true); }, 250); });
@@ -4134,6 +4283,12 @@ function trRename(){
       TS.shopName = r.v || ((myNick() || Account.short()) + '商行'); trSaveSoon(); trClose(); trRender(true); toast(`🏪 商號改成「${esc(TS.shopName)}」了！`); }], ['取消', trClose, 'alt']]);
   setTimeout(() => { const i = $('#trNameIn'); if (i) i.focus(); }, 50);
 }
+function rgFocusLot(box, lot, big){   // 地圖移到某個地段，並閃一下
+  const g = box && box.querySelector(`.rgLot[data-lot="${lot}"]`); if (!g) return;
+  if (box._zoomTo) box._zoomTo(+g.dataset.zx, +g.dataset.zy - 20, big ? 2 : 1.4);
+  g.classList.remove('flash'); void g.getBBox(); g.classList.add('flash'); setTimeout(() => g.classList.remove('flash'), 2600);
+}
+function trFindShop(p){ const sh = TS.shops[p]; if (!sh) return; trRegion.focus = sh.lot; trRegion(p); }
 function trModal(title, html, btns){
   $('#trModal').classList.remove('wide', 'full'); $('#trMTitle').innerHTML = title; $('#trMBody').innerHTML = html;
   $('#trMBtns').innerHTML = ''; btns.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = fn; $('#trMBtns').appendChild(b); });
@@ -4149,14 +4304,15 @@ function trMap(){
   document.querySelectorAll('#trMBody .twPin').forEach(g => g.onclick = () => { if (ZOOMDRAG) return; sfx('click'); trRegion(g.dataset.p); });
 }
 function trRegion(p){
-  const P = TPORTS[p], W = TWX[twxAt(p)], here = p === TS.port, sh = TS.shops[p], d = tdist(TS.port, p), reach = TSHIPS[TS.ship].reach.includes(p);
+  const P = TPORTS[p], W = TWX[twxAt(p)], here = p === TS.port, sh = TS.shops[p], d = tdist(TS.port, p), reach = TEACH() || TSHIPS[TS.ship].reach.includes(p);
   const mark = sh ? {[sh.lot]:'own'} : {};
   trModal(`${P.e} ${P.n}<small>　今 ${P.now}・由「${truler(p, TS.day)}」管理</small>`,
     `<div class="rgBox">${regionSVG(p, shopOK(p) ? {mark} : {mark, can: () => false})}</div>
      <div class="rgInfo"><div>${wxIco(twxAt(p), 22)} <b>${W.n}</b>：${W.d}</div>${P.hist ? `<div>📜 ${esc(P.hist)}</div>` : ''}${P.site ? `<div>🏺 史前遺址：${esc(P.site)}</div>` : ''}
      <div>${!shopOK(p) && !sh ? `🔒 免登入版只開放 ${GUEST_SHOP.map(k => TPORTS[k].n).join('、')} 開商鋪；這裡可以航行來交易。` : sh ? `🏪 你的${sh.home ? '本店' : '分店'}：${esc(tlotOf(p, sh.lot).n)} ${starHtml(tlotOf(p, sh.lot).star)}・Lv${sh.lv}` : here ? '👉 點地圖上的房子，可以在這裡<b>開分店</b>。交通越好（★越多）店面越貴、收入越多。' : `🏪 要人在${P.n}才能在這裡開分店。`}</div></div>`,
     [...(here ? [['💰 在這裡交易', () => { trClose(); trMktOpen(); }]] : []), ['📈 看行情', () => trRemote(p)], ...(here ? [] : [[reach ? `⛵ 航向${P.n}（${d} 天）` : '🔒 船太小到不了', () => { if (reach) trGo(p); }, reach ? '' : 'alt']]), ['◀ 回地圖', trClose, 'alt']]);
-  $('#trModal').classList.add('full'); zoomable($('#trMBody .rgBox'), 800, 480, 4); regionParallax($('#trMBody'));
+  $('#trModal').classList.add('full'); zoomable($('#trMBody .rgBox'), 800, 480, 4, true); regionParallax($('#trMBody'));
+  if (sh || trRegion.focus) setTimeout(() => rgFocusLot($('#trMBody .rgBox'), trRegion.focus || sh.lot, !!trRegion.focus), 350); trRegion.focus = null;
   document.querySelectorAll('#trMBody .rgLot').forEach(g => g.onclick = () => {
     if (ZOOMDRAG) return;
     const l = TREGION[p].lots.find(x => x.id === g.dataset.lot);
@@ -4182,7 +4338,7 @@ function trSail(){
   if (twxAt(TS.port) === 'storm'){ sfx('typhoon'); toast('🌀 颱風來了，港口暫停進出！等颱風過去再出航（每 10 分鐘天氣會變）', 3500); return; }
   const ship = TSHIPS[TS.ship];
   const rows = TPORT_IDS.filter(p => p !== TS.port).sort((a, b) => tdist(TS.port, a) - tdist(TS.port, b)).map(p => {
-    const ok = ship.reach.includes(p), d = tdist(TS.port, p), P = TPORTS[p], W = TWX[twxAt(p)];
+    const ok = TEACH() || ship.reach.includes(p), d = tdist(TS.port, p), P = TPORTS[p], W = TWX[twxAt(p)];
     return `<button class="trDest ${ok ? '' : 'no'}" data-p="${p}" ${ok ? '' : 'disabled'}><span class="dE">${P.e}</span><b>${tportName(p, TS.day)}${TS.shops[p] ? ' 🏪' : ''}</b><small>今 ${TPORT_SUB(p)}・${wxIco(twxAt(p), 18)}${W.n}</small>
       <span class="dD">${ok ? `⏱️ ${d} 天・船員薪水 ${ship.wage * d} 兩` : '🔒 需要更大的船'}</span></button>`; }).join('');
   trModal('⛵ 要航向哪裡？', `<div class="trDests">${rows}</div><div class="trNote">💡 出發前記得先買好要賣的貨！目的地正在颱風的話，路上更容易遇到颱風。</div>`, [['取消', trClose, 'alt']]);
@@ -4192,10 +4348,15 @@ async function trGo(dest){
   if (twxAt(TS.port) === 'storm'){ trClose(); sfx('typhoon'); toast('🌀 颱風來了，港口暫停進出！', 2500); return; }
   trClose();
   const from = TS.port, ship = TS.ship, d = tdist(from, dest);
-  $('#trSea').classList.add('on'); $('#trSeaShip').innerHTML = tshipPic(ship);
+  const sea = $('#trSea'), T = 2600; sea.classList.toggle('storm', twxAt(dest) === 'storm' || twxAt(dest) === 'rain');
+  sea.classList.add('on'); $('#trSeaShip').innerHTML = tshipPic(ship);
   $('#trSeaTxt').textContent = `${tportName(from, TS.day)} ➜ ${tportName(dest, TS.day)}（${d} 天）`;
+  $('#vFrom').textContent = tportName(from, TS.day); $('#vTo').textContent = tportName(dest, TS.day);
+  const pg = $('#vProg'), bt = $('#vBoat'); [pg, bt].forEach(x => { x.style.transition = 'none'; }); pg.style.width = '0%'; bt.style.left = '0%'; void pg.offsetWidth;
+  [pg, bt].forEach(x => { x.style.transition = `${x === pg ? 'width' : 'left'} ${T - 300}ms linear`; }); pg.style.width = '100%'; bt.style.left = '100%';
+  let day = 1; $('#vDay').textContent = `航行第 1 天／共 ${d} 天`; const dt = setInterval(() => { if (day < d){ day++; $('#vDay').textContent = `航行第 ${day} 天／共 ${d} 天`; } }, Math.max(250, (T - 300) / Math.max(1, d)));
   sfx('sail'); Music.play('sail'); Amb.play('sea');
-  await sleep(1800);
+  await sleep(T); clearInterval(dt);
   const r = tvoyage(TS, dest);
   $('#trSea').classList.remove('on');
   const lines = [];
@@ -4233,10 +4394,11 @@ function trShops(){
       ${up ? `<button class="btn" id="trShopUp" ${TS.cash >= up ? '' : 'disabled'}>升級成${TSHOP_NAMES[sh.lv + 1]}（+${TSHOP_STAFF} 位伙計）：${up.toLocaleString()} 兩</button>` : '<span class="tag">已經是最高等級</span>'}</div></div>`; }
   else top = `<div class="trShopNow"><span class="pic huge">🏗️</span><div><b>${tportName(here, TS.day)}：還沒開店</b><small>打開區域地圖，選一個地段開分店。交通越方便（★越多），店面越貴、收入越多。</small><button class="btn" id="trShopMap">🗺️ 選地段開分店</button></div></div>`;
   const list = Object.entries(TS.shops).map(([p, x]) => { const l = tlotOf(p, x.lot);
-    return `<div class="trCard ${p === here ? 'own' : ''}">${tshopPic(x.lv,'big')}<div><b>${tportName(p, TS.day)}${x.home ? '（本店）' : ''}</b><small>${esc(l.n)} ${starHtml(l.star)}・${TSHOP_NAMES[x.lv]} Lv${x.lv}・每天 +${tshopDaily(p, x)} 兩</small></div></div>`; }).join('');
+    return `<div class="trCard ${p === here ? 'own' : ''}">${tshopPic(x.lv,'big')}<div><b>${tportName(p, TS.day)}${x.home ? '（本店）' : ''}</b><small>${esc(l.n)} ${starHtml(l.star)}・${TSHOP_NAMES[x.lv]} Lv${x.lv}・每天 +${tshopDaily(p, x)} 兩</small><button class="btn sm findShop" data-p="${p}">📍 在地圖上看</button></div></div>`; }).join('');
   trModal('🏪 我的商鋪', `${top}<h4>我的商鋪（${Object.keys(TS.shops).length} 間）</h4><div class="trCards">${list}</div>`, [['關閉', trClose, 'alt']]);
   const b = $('#trShopUp'); if (b) b.onclick = () => { if (tupShop(TS)){ sfx('buildshop'); jingle('levelup'); toast(`🏪 升級成${TSHOP_NAMES[TS.shops[TS.port].lv]}了！`); trSaveSoon(); trRender(); trShops(); } };
   const m = $('#trShopMap'); if (m) m.onclick = () => trRegion(here);
+  document.querySelectorAll('.findShop').forEach(b => b.onclick = () => { sfx('click'); trFindShop(b.dataset.p); });
 }
 const EX_RATE = 100, EX_DAY_MAX = 30;   // 100 兩換 1 枚金幣，每天最多 30 枚
 function trBank(){
@@ -4551,6 +4713,40 @@ $('#tradeBtn').onclick = () => { sfx('click'); openTradeGate(); };
 $('#trMapBtn').onclick = trMktOpen; $('#trMktX').onclick = trMktClose; $('#trFold').onclick = () => $('#tradeS').classList.toggle('fold'); $('#gtX').onclick = gateClose; $('#fdHome').onclick = () => { show('login'); Music.play('title'); refreshTradeBtn(); };
 $('#avatarBtn').onclick = () => openAvatar('login');
 $('#avRand').onclick = avRandom; $('#avDone').onclick = avSave;
+/* ===== 遊戲設定 ===== */
+function setSave(){ try { localStorage.setItem('vgSettings', JSON.stringify(SETV)); } catch(e){} }
+function setApply(){
+  Music.vol = .8 * SETV.music; Amb.vol = .7 * SETV.music;
+  if (Music.el && soundOn){ clearInterval(Music.el._fadeT); Music.el.volume = Math.min(1, Music.vol * (Music.duck ? .25 : 1)); }
+  if (Amb.el && soundOn){ clearInterval(Amb.el._fadeT); Amb.el.volume = Math.min(1, Amb.vol); }
+  if (VO.el) VO.el.volume = Math.min(1, SETV.voice);
+  [['Music','music'],['Sfx','sfx'],['Voice','voice']].forEach(([k, n]) => { $('#set' + k).value = Math.round(SETV[n] * 100); $('#set' + k + 'V').textContent = Math.round(SETV[n] * 100) + '%'; });
+  $('#setMute').textContent = soundOn ? '🔇 全部靜音' : '🔊 打開聲音';
+}
+function setOpen(){ setApply(); $('#setHome').style.display = ['login','tap','intro'].some(id => $('#' + id).classList.contains('on')) || !Account.me() ? 'none' : ''; $('#setOv').classList.add('on'); sfx('open'); }
+function setClose(){ $('#setOv').classList.remove('on'); sfx('close'); }
+async function goMenu(){
+  setClose(); VO.stop();
+  if ($('#tradeS').classList.contains('on')){ try { trClose(); } catch(e){} await trLeave(); return; }
+  try { clearInterval(timerInt); } catch(e){}
+  try { quitRace(); } catch(e){}
+  try { closeScene(); } catch(e){}
+  try { gateClose(); } catch(e){}
+  $('#lbOv').classList.remove('on');
+  Object.assign(S, {name:'', stage:0, score:0, treasures:[], bag:[], f:{}, revealed:new Set(['zeelandia','provintia','sinkang','heping']), places:new Set(), t0:0, penSec:0, busy:false, ended:false, quizN:0, quizFirst:0, misses:0, ax:100, ay:470});
+  Amb.play(null); $('#bankCoins').textContent = Account.coins(); show('login'); Music.play('title'); refreshTradeBtn();
+}
+(function(){
+  const bind = (k, n) => $('#set' + k).addEventListener('input', e => { SETV[n] = e.target.value / 100; setSave(); setApply(); if (n === 'sfx') sfx('click'); });
+  bind('Music', 'music'); bind('Sfx', 'sfx'); bind('Voice', 'voice');
+  $('#setBtn').onclick = setOpen; $('#setClose').onclick = setClose; $('#setOv').addEventListener('click', e => { if (e.target.id === 'setOv') setClose(); });
+  $('#setMute').onclick = () => { Music.toggle(); setApply(); };
+  $('#setFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch(e){} };
+  $('#setHome').onclick = () => { goMenu(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#setOv').classList.contains('on')) setClose(); });
+  const vis = () => document.body.classList.toggle('setOk', !['tap','intro'].some(id => { const x = $('#' + id); return x && x.classList.contains('on'); }));
+  new MutationObserver(vis).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']}); vis();
+})();
 $('#trBack').onclick = trLeave; $('#trSailBtn').onclick = trSail; $('#trShopBtn').onclick = trShops; $('#trYardBtn').onclick = trShipyard;
 $('#trRichBtn').onclick = () => { LB.tab = 'rich'; openBoard(); };
 $('#trWhoAva').onclick = () => openAvatar('trade');
