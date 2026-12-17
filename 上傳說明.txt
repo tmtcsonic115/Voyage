@@ -1,0 +1,15 @@
+穿越大航海　GitHub 免登入版（單人模式）v5.3　2026-12-17
+=========================================================
+用學生身分遊玩，不用登入；進度存在這台電腦的瀏覽器。
+所有內容照正常流程解鎖：劇情冒險 → 知識檢定 → 福爾摩沙小商人（8 個據點都能開店）。
+
+【上傳到 GitHub（tmtcsonic115/Voyage）】
+1. 打開 https://github.com/tmtcsonic115/Voyage
+2. 按「Add file」→「Upload files」
+3. 把這個資料夾裡的 index.html、README.md、assets 資料夾一起拖進去
+   （assets 裡只有新增、重畫過的 78 個檔案；拖進去會自動放到對的資料夾，不會刪掉 GitHub 上原本的其他圖片）
+4. 下方按「Commit changes」
+5. 等 1～2 分鐘，打開 https://tmtcsonic115.github.io/Voyage/ ，按 Ctrl + F5 重新整理
+
+※ .nojekyll 是隱藏檔，GitHub 上已經有了，不用再傳。
+※ 這份 index.html 和學校 NAS 版是同一份程式，只差第一段設定 guest: true。
